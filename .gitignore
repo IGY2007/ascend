@@ -13,3 +13,6 @@ supabase/.branches
 .vscode/*
 !.vscode/extensions.json
 design/referencia.*
+
+# Arte de personajes en proceso (no se publica hasta que esté definido)
+design/personajes/

@@ -103,7 +103,9 @@ export function SharePage() {
     if (summary.records.length > 0)
       stats.push({ label: sh.stats.records, value: String(summary.records.length) })
     return {
-      title: routineText(session.name),
+      // En la foto no va el nombre de la rutina: arriba va la marca
+      title: '',
+      shareName: routineText(session.name),
       subtitle: formatLongDate(new Date(session.startedAt)),
       stats,
       badge: summary.records.length > 0 ? sh.badgeRecord : streakBadge,
@@ -218,7 +220,7 @@ export function SharePage() {
       const file = new File([blob], 'ascend-entreno.jpg', { type: 'image/jpeg' })
       if (navigator.canShare?.({ files: [file] })) {
         try {
-          await navigator.share({ files: [file], title: data.title })
+          await navigator.share({ files: [file], title: data.shareName ?? data.title })
           return
         } catch (e) {
           if ((e as Error).name === 'AbortError') return

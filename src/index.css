@@ -24,6 +24,8 @@
   /* Oro del Olimpo para rellenos (días hechos, logros, campamentos); success queda para textos */
   --color-gold: #facc15;
   --color-gold-fg: #1a1300;
+  /* Brillos y halos de fondo (en Olimpo, el violeta) */
+  --color-glow: #7c3aed;
   --color-danger: #f87171;
   --color-warning: #fbbf24;
 
@@ -105,6 +107,47 @@
   --color-gold-fg: #1a1300;
   --color-danger: #dc2626;
   --color-warning: #b45309;
+}
+
+/*
+ * Paleta "Mármol y oro": solo vista previa (Ajustes → Paleta) mientras se define la marca.
+ * Mismos tokens; se activa con data-palette="marmol" en <html>.
+ */
+:root[data-palette='marmol'] {
+  --color-bg: #121110;
+  --color-bg-2: #171614;
+  --color-card: #1c1b19;
+  --color-card-2: #262421;
+  --color-border: #36332e;
+  --color-border-strong: #48443d;
+  --color-fg: #f6f3ec;
+  --color-muted: #ada79a;
+  --color-subtle: #77715f;
+  --color-accent: #e9c46a;
+  --color-accent-2: #f2d78f;
+  --color-accent-fg: #1a1405;
+  --color-success: #e9c46a;
+  --color-gold: #e9c46a;
+  --color-gold-fg: #1a1405;
+  --color-glow: #c9a227;
+}
+:root[data-palette='marmol'][data-theme='light'] {
+  --color-bg: #f6f4ef;
+  --color-bg-2: #ffffff;
+  --color-card: #ffffff;
+  --color-card-2: #efece4;
+  --color-border: #e2ddd1;
+  --color-border-strong: #cfc8b8;
+  --color-fg: #191714;
+  --color-muted: #69645a;
+  --color-subtle: #8b8577;
+  --color-accent: #1c1917;
+  --color-accent-2: #8a6d10;
+  --color-accent-fg: #f5d06b;
+  --color-success: #8a6d10;
+  --color-gold: #e2b93b;
+  --color-gold-fg: #1a1405;
+  --color-glow: #c9a227;
 }
 
 @layer base {

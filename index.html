@@ -21,6 +21,7 @@
             p === 'light' || (p === 'system' && matchMedia('(prefers-color-scheme: light)').matches)
           var r = document.documentElement
           r.dataset.theme = light ? 'light' : 'dark'
+          if (localStorage.getItem('ascend-palette') === 'marmol') r.dataset.palette = 'marmol'
           if (light) {
             r.classList.remove('dark')
             document.querySelector('meta[name=theme-color]').setAttribute('content', '#f7f5fc')

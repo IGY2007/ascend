@@ -13,7 +13,10 @@ export interface ShareStat {
 }
 
 export interface ShareData {
+  /** Vacío en el entrenamiento: la foto no lleva el nombre de la rutina. */
   title: string
+  /** Nombre para la hoja de compartir del sistema (no se dibuja). */
+  shareName?: string
   subtitle: string
   stats: ShareStat[]
   /** Etiqueta chiquita arriba del título (ej.: "Nuevo récord"). */
@@ -44,7 +47,7 @@ export const FORMAT_SIZE: Record<ShareFormat, { w: number; h: number }> = {
 const FONT = '"Inter Variable", Inter, system-ui, -apple-system, sans-serif'
 const WHITE = '#ffffff'
 const LIME = '#facc15'
-const VIOLET = '#8b5cf6'
+const VIOLET = '#facc15' // chevron dorado, como el ícono de la app
 
 /** Fondo: la foto recortada para llenar, o un degradado de la marca si no hay foto. */
 function drawBackground(
@@ -142,7 +145,7 @@ function baseSize(layout: ShareLayout, data: ShareData): { w: number; h: number 
   const n = data.stats.length
   if (layout === 'compact') return { w: 900, h: 300 }
   if (layout === 'character') return { w: 860, h: 470 }
-  return { w: 600, h: 260 + n * 165 + 90 }
+  return { w: 600, h: 230 + (data.badge ? 46 : 0) + (data.title ? 70 : 0) + n * 165 }
 }
 
 /** El rectángulo que ocupa el bloque de datos (para arrastrarlo). */
@@ -172,10 +175,10 @@ export function drawShare(
   ctx.scale(st.scale, st.scale)
 
   if (st.theme === 'card') {
-    ctx.fillStyle = 'rgba(9,9,11,0.62)'
+    ctx.fillStyle = 'rgba(14,11,22,0.62)'
     roundRect(ctx, 0, 0, b.w, b.h, 44)
     ctx.fill()
-    ctx.strokeStyle = 'rgba(139,92,246,0.55)'
+    ctx.strokeStyle = 'rgba(124,58,237,0.6)'
     ctx.lineWidth = 3
     ctx.stroke()
   } else {
@@ -188,23 +191,29 @@ export function drawShare(
   ctx.textBaseline = 'alphabetic'
 
   if (st.layout === 'classic') {
+    // Arriba la marca, bien visible; después la insignia, la fecha y los números
     const cx = b.w / 2
     ctx.textAlign = 'center'
-    let y = 70
+    let y = 84
+    drawLogo(ctx, cx, y, 46, 'center')
+    y += 64
     if (data.badge) {
       ctx.font = `700 30px ${FONT}`
       ctx.fillStyle = LIME
-      ctx.fillText(data.badge.toUpperCase(), cx, y - 6)
-      y += 30
+      ctx.fillText(data.badge.toUpperCase(), cx, y)
+      ctx.fillStyle = WHITE
+      y += 46
     }
-    ctx.fillStyle = WHITE
-    ctx.font = `800 54px ${FONT}`
-    ctx.fillText(fit(ctx, data.title, b.w - 60), cx, y + 30)
+    if (data.title) {
+      ctx.font = `800 54px ${FONT}`
+      ctx.fillText(fit(ctx, data.title, b.w - 60), cx, y + 20)
+      y += 70
+    }
     ctx.font = `500 30px ${FONT}`
     ctx.globalAlpha = 0.85
-    ctx.fillText(data.subtitle, cx, y + 72)
+    ctx.fillText(data.subtitle, cx, y)
     ctx.globalAlpha = 1
-    y += 160 - (data.badge ? 30 : 0)
+    y += 92
     for (const s of data.stats) {
       ctx.font = `500 32px ${FONT}`
       ctx.globalAlpha = 0.85
@@ -214,12 +223,15 @@ export function drawShare(
       ctx.fillText(s.value, cx, y + 92)
       y += 165
     }
-    drawLogo(ctx, cx, b.h - 50, 40, 'center')
   } else if (st.layout === 'compact') {
     ctx.textAlign = 'left'
-    ctx.font = `800 46px ${FONT}`
-    ctx.fillText(fit(ctx, data.title, b.w - 340), 44, 84)
-    drawLogo(ctx, b.w - 290, 82, 34, 'left')
+    drawLogo(ctx, 44, 88, 44, 'left')
+    if (data.title) {
+      ctx.textAlign = 'right'
+      ctx.font = `700 36px ${FONT}`
+      ctx.fillText(fit(ctx, data.title, b.w - 420), b.w - 44, 84)
+      ctx.textAlign = 'left'
+    }
     const stats = data.stats.slice(0, 4)
     const colW = (b.w - 88) / stats.length
     stats.forEach((s, i) => {
@@ -243,20 +255,26 @@ export function drawShare(
     if (avatar) ctx.drawImage(avatar, 20, 20, aw, aw * 1.55)
     const x = aw + 50
     ctx.textAlign = 'left'
-    let y = 80
+    let y = 78
+    drawLogo(ctx, x, y, 36, 'left')
+    y += 52
     if (data.badge) {
       ctx.font = `700 28px ${FONT}`
       ctx.fillStyle = LIME
-      ctx.fillText(data.badge.toUpperCase(), x, y - 4)
+      ctx.fillText(data.badge.toUpperCase(), x, y)
       ctx.fillStyle = WHITE
-      y += 36
+      y += 40
     }
-    ctx.font = `800 50px ${FONT}`
-    ctx.fillText(fit(ctx, data.title, b.w - x - 40), x, y + 20)
+    if (data.title) {
+      ctx.font = `800 46px ${FONT}`
+      ctx.fillText(fit(ctx, data.title, b.w - x - 40), x, y + 6)
+      y += 56
+    }
     ctx.font = `500 28px ${FONT}`
     ctx.globalAlpha = 0.85
-    ctx.fillText(data.subtitle, x, y + 60)
+    ctx.fillText(data.subtitle, x, y)
     ctx.globalAlpha = 1
+    y -= 60
     const stats = data.stats.slice(0, 4)
     const colW = (b.w - x - 30) / 2
     stats.forEach((s, i) => {
@@ -269,7 +287,6 @@ export function drawShare(
       ctx.fillText(s.label, sx, sy + 38)
       ctx.globalAlpha = 1
     })
-    drawLogo(ctx, x, b.h - 30, 28, 'left')
   }
   ctx.restore()
   return rect

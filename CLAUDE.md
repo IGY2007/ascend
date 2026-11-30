@@ -104,6 +104,8 @@ Paleta **Olimpo** (elegida el 28/11/2026; tokens en `src/index.css`):
 - `gold` `#FACC15` para rellenos (días hechos, logros, campamentos, anillos) con `gold-fg` `#1A1300`; `success` es el oro para textos
 - Violeta = esfuerzo (botones, XP, series). Oro = lo que se gana (logros, récords, Olimpo).
 - Ícono de la app: el pico en blanco y el chevron dorado sobre `#0E0B16` (`npm run icons`).
+- `glow` es el color de los brillos de fondo. "Mármol y oro" existe solo como vista previa (Ajustes → Paleta, `data-palette='marmol'`).
+- Peso corporal en una serie = `weightKg: 0` (se muestra "PC"); con lastre se anotan los kg extra.
 
 Hay **modo claro** (Ajustes → Apariencia: automático / oscuro / claro): mismos tokens con otra paleta en `:root[data-theme='light']` de `src/index.css`; el oro de los textos se oscurece (`#A16207`) para leerse sobre blanco. El oscuro sigue siendo la identidad de la marca.
 

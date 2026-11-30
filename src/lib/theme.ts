@@ -47,3 +47,25 @@ export function watchSystemTheme() {
   m?.addEventListener?.('change', onChange)
   return () => m?.removeEventListener?.('change', onChange)
 }
+
+/**
+ * Paleta de colores. "olimpo" es la de la marca; "marmol" (mármol y oro) es solo una vista previa
+ * mientras se define el diseño. Se aplica con data-palette en <html>.
+ */
+export type PalettePref = 'olimpo' | 'marmol'
+export const PALETTES: PalettePref[] = ['olimpo', 'marmol']
+const PALETTE_KEY = 'ascend-palette'
+
+export function getPalette(): PalettePref {
+  try {
+    return localStorage.getItem(PALETTE_KEY) === 'marmol' ? 'marmol' : 'olimpo'
+  } catch {
+    return 'olimpo'
+  }
+}
+
+export function setPalette(p: PalettePref) {
+  localStorage.setItem(PALETTE_KEY, p)
+  if (p === 'olimpo') delete document.documentElement.dataset.palette
+  else document.documentElement.dataset.palette = p
+}

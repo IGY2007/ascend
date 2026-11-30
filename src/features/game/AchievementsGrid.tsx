@@ -77,10 +77,10 @@ export function AchievementsGrid() {
           )
         })}
       </ul>
-      {!all && list.length > 6 && (
-        <Button variant="ghost" block size="sm" className="mt-2" onClick={() => setAll(true)}>
-          <ChevronDown />
-          {g.seeAll(list.length)}
+      {list.length > 6 && (
+        <Button variant="ghost" block size="sm" className="mt-2" onClick={() => setAll(!all)}>
+          <ChevronDown className={cn('transition-transform', all && 'rotate-180')} />
+          {all ? g.seeLess : g.seeAll(list.length)}
         </Button>
       )}
     </div>

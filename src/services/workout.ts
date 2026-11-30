@@ -246,6 +246,31 @@ export const workoutService = {
     })
   },
 
+  /** Mueve un ejercicio un lugar hacia arriba (-1) o hacia abajo (+1) en la sesión. */
+  async moveExercise(sessionExerciseId: string, direction: -1 | 1) {
+    await db.transaction('rw', [db.sessionExercises], async () => {
+      const se = await db.sessionExercises.get(sessionExerciseId)
+      if (!se) return
+      const list = await db.sessionExercises
+        .where('sessionId')
+        .equals(se.sessionId)
+        .sortBy('position')
+      const from = list.findIndex((x) => x.id === sessionExerciseId)
+      const to = from + direction
+      if (from < 0 || to < 0 || to >= list.length) return
+      const [moved] = list.splice(from, 1)
+      list.splice(to, 0, moved!)
+      const stamp = now()
+      await Promise.all(
+        list.map((x, i) =>
+          x.position === i
+            ? null
+            : db.sessionExercises.update(x.id, { position: i, updatedAt: stamp }),
+        ),
+      )
+    })
+  },
+
   async updateSet(
     setId: string,
     patch: Partial<

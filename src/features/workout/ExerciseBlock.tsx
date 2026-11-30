@@ -45,6 +45,10 @@ export function ExerciseBlock({
 
   const type = se.exercise?.exerciseType ?? 'weighted'
   const timed = type === 'timed'
+  const bodyweight = type === 'bodyweight'
+  /** 0 kg = peso corporal ("PC"). Con lastre se anotan los kg extra. */
+  const allBodyweight = se.sets.length > 0 && se.sets.every((x) => x.weightKg === 0)
+  const kgLabel = (w: number) => (w === 0 ? wk.bw : formatDecimal(w))
   const suggestion = suggestIncrease(se.previous, se.targetRepsMax)
   const repsPlaceholder = (i: number) =>
     timed
@@ -59,7 +63,13 @@ export function ExerciseBlock({
       const w = se.sets[j]?.weightKg
       if (w != null) return w
     }
-    return null
+    return bodyweight ? 0 : null
+  }
+
+  const setBodyweight = async (on: boolean) => {
+    await Promise.all(
+      se.sets.map((x) => workoutService.updateSet(x.id, { weightKg: on ? 0 : null })),
+    )
   }
 
   /** ¿Esta serie supera lo mejor de siempre (otras sesiones + series ya hechas hoy)? */
@@ -87,7 +97,7 @@ export function ExerciseBlock({
       // Si no escribió nada, acepta lo que se ve (objetivo o lo de la última vez).
       if (timed && set.durationSeconds === null) values.durationSeconds = repsPlaceholder(i) ?? null
       if (!timed && set.repetitions === null) values.repetitions = repsPlaceholder(i) ?? null
-      if (set.weightKg === null && type === 'weighted') values.weightKg = weightPlaceholder(i)
+      if (set.weightKg === null && !timed) values.weightKg = weightPlaceholder(i)
     }
     await workoutService.toggleSet(set.id, values)
     if (completing) {
@@ -167,7 +177,7 @@ export function ExerciseBlock({
                 .map((p) =>
                   timed
                     ? `${p.durationSeconds ?? '—'} s`
-                    : `${p.weightKg !== null ? formatDecimal(p.weightKg) : '—'} × ${p.repetitions ?? '—'}`,
+                    : `${p.weightKg !== null ? kgLabel(p.weightKg) : '—'} × ${p.repetitions ?? '—'}`,
                 )
                 .join(' · ')}
             </p>
@@ -187,6 +197,24 @@ export function ExerciseBlock({
 
       {/* Series: una fila por serie, todo en la misma pantalla */}
       <div className="mt-5">
+        {!timed && (
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="text-xs leading-snug text-subtle">{allBodyweight ? wk.bwHint : ''}</p>
+            <button
+              type="button"
+              aria-pressed={allBodyweight}
+              onClick={() => void setBodyweight(!allBodyweight)}
+              className={cn(
+                'h-9 shrink-0 rounded-full border px-3 text-xs font-semibold transition-colors',
+                allBodyweight
+                  ? 'border-accent/60 bg-accent/15 text-fg'
+                  : 'border-border-strong text-muted',
+              )}
+            >
+              {wk.bodyweight}
+            </button>
+          </div>
+        )}
         <div
           className={cn(
             'grid items-center gap-2 px-1 pb-2 text-xs font-medium text-subtle',
@@ -217,17 +245,28 @@ export function ExerciseBlock({
               >
                 {set.setNumber}
               </span>
-              {!timed && (
-                <NumberInput
-                  value={set.weightKg}
-                  onValueChange={(v) => void workoutService.updateSet(set.id, { weightKg: v })}
-                  placeholder={(() => {
-                    const w = weightPlaceholder(i)
-                    return w !== null ? formatDecimal(w) : '—'
-                  })()}
-                  aria-label={`${wk.kg} ${wk.set} ${set.setNumber}`}
-                  className="h-12 px-1 text-lg"
-                />
+              {!timed && set.weightKg === 0 ? (
+                <button
+                  type="button"
+                  onClick={() => void workoutService.updateSet(set.id, { weightKg: null })}
+                  aria-label={`${wk.bodyweight} · ${wk.set} ${set.setNumber}`}
+                  className="h-12 rounded-xl border border-border bg-card-2 text-base font-semibold text-accent-2"
+                >
+                  {wk.bw}
+                </button>
+              ) : (
+                !timed && (
+                  <NumberInput
+                    value={set.weightKg}
+                    onValueChange={(v) => void workoutService.updateSet(set.id, { weightKg: v })}
+                    placeholder={(() => {
+                      const w = weightPlaceholder(i)
+                      return w !== null ? kgLabel(w) : '—'
+                    })()}
+                    aria-label={`${wk.kg} ${wk.set} ${set.setNumber}`}
+                    className="h-12 px-1 text-lg"
+                  />
+                )
               )}
               <NumberInput
                 kind="integer"

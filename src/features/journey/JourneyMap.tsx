@@ -6,6 +6,7 @@ import { useAvatar, useGameState } from '@/features/profile/hooks'
 import { CAMPS, type CampId, type CampKind } from '@/domain/journey'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
+import { unlockAll } from '@/lib/preview'
 import { CampSheet } from './CampSheet'
 
 const j = t.journey
@@ -43,6 +44,8 @@ export function JourneyMap() {
   if (!game || !avatar) return <Skeleton className="h-[70dvh] rounded-[var(--radius-card)]" />
 
   const { journey, level } = game
+  // Modo de pruebas: todos los campamentos abiertos para leerlos
+  const seenLevel = unlockAll ? 100 : level.level
   // De arriba (Olimpo) hacia abajo (base)
   const rows = [...CAMPS].map((c, idx) => ({ camp: c, idx })).reverse()
   const height = TOP + rows.length * ROW + 40
@@ -68,8 +71,8 @@ export function JourneyMap() {
         height,
         // Halo violeta alrededor del sendero y un cielo más intenso arriba, cerca del Olimpo
         background:
-          'radial-gradient(70% 45% at 0% 60%, color-mix(in oklab, var(--color-accent) 18%, transparent), transparent 70%), radial-gradient(70% 45% at 100% 30%, color-mix(in oklab, var(--color-accent) 18%, transparent), transparent 70%), radial-gradient(60% 30% at 50% 100%, color-mix(in oklab, var(--color-accent) 22%, transparent), transparent 70%), linear-gradient(to bottom, color-mix(in oklab, var(--color-accent) 30%, var(--color-card)) 0%, var(--color-card) 32%, var(--color-card) 100%)',
-        boxShadow: 'inset 0 0 60px -10px color-mix(in oklab, var(--color-accent) 35%, transparent)',
+          'radial-gradient(70% 45% at 0% 60%, color-mix(in oklab, var(--color-glow) 18%, transparent), transparent 70%), radial-gradient(70% 45% at 100% 30%, color-mix(in oklab, var(--color-glow) 18%, transparent), transparent 70%), radial-gradient(60% 30% at 50% 100%, color-mix(in oklab, var(--color-glow) 22%, transparent), transparent 70%), linear-gradient(to bottom, color-mix(in oklab, var(--color-glow) 30%, var(--color-card)) 0%, var(--color-card) 32%, var(--color-card) 100%)',
+        boxShadow: 'inset 0 0 60px -10px color-mix(in oklab, var(--color-glow) 35%, transparent)',
       }}
     >
       {/* El Olimpo: nubes y templo */}
@@ -145,7 +148,7 @@ export function JourneyMap() {
 
       {/* Checkpoints */}
       {rows.map(({ camp, idx }, r) => {
-        const reached = level.level >= camp.level
+        const reached = seenLevel >= camp.level
         const current = idx === journey.index
         const Icon = KIND_ICON[camp.kind]
         const text = j.camps[camp.id]
@@ -193,7 +196,7 @@ export function JourneyMap() {
         )
       })}
 
-      <CampSheet campId={open} level={level.level} onClose={() => setOpen(null)} />
+      <CampSheet campId={open} level={seenLevel} onClose={() => setOpen(null)} />
     </div>
   )
 }

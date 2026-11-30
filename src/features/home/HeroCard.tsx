@@ -25,11 +25,11 @@ export function HeroCard({ trainedToday }: { trainedToday: boolean }) {
   return (
     <Link
       to="/physique"
-      className="relative block overflow-hidden rounded-[var(--radius-card)] border border-accent/40 shadow-[0_12px_40px_-16px_rgb(124_58_237/0.5)] transition-transform active:scale-[0.99]"
+      className="relative block overflow-hidden rounded-[var(--radius-card)] border border-accent/40 shadow-[0_12px_40px_-16px_color-mix(in_oklab,var(--color-glow)_50%,transparent)] transition-transform active:scale-[0.99]"
       aria-label={`${t.avatar.title} · ${g.level(level.level)}`}
       style={{
         background:
-          'radial-gradient(90% 80% at 25% 85%, rgb(124 58 237 / 0.38), transparent 70%), radial-gradient(60% 50% at 95% 5%, rgb(250 204 21 / 0.14), transparent 70%), var(--color-card)',
+          'radial-gradient(90% 80% at 25% 85%, color-mix(in oklab, var(--color-glow) 38%, transparent), transparent 70%), radial-gradient(60% 50% at 95% 5%, rgb(250 204 21 / 0.14), transparent 70%), var(--color-card)',
       }}
     >
       {/* Piso */}

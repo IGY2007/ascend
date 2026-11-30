@@ -212,7 +212,7 @@ export function SummaryPage() {
                   .map((s) =>
                     e.exercise?.exerciseType === 'timed'
                       ? `${s.durationSeconds ?? '—'} s`
-                      : `${s.weightKg !== null ? formatDecimal(s.weightKg) : '—'} × ${s.repetitions ?? '—'}`,
+                      : `${s.weightKg === 0 ? t.workout.bw : s.weightKg !== null ? formatDecimal(s.weightKg) : '—'} × ${s.repetitions ?? '—'}`,
                   )
                   .join(' · ')}
               </p>

@@ -12,6 +12,8 @@ import { statsService } from '@/services/stats'
 import { calendarService } from '@/services/calendar'
 import { gameState } from '@/services/gamification'
 import { sanitizeAvatar, type Progress } from '@/domain/avatar'
+import { ACHIEVEMENTS } from '@/domain/gamification'
+import { unlockAll } from '@/lib/preview'
 import { db } from '@/lib/db'
 
 /** undefined = cargando · null = todavía no hizo el cuestionario */
@@ -123,6 +125,9 @@ export function useAvatar() {
 /** Lo que el usuario tiene desbloqueado para el personaje (nivel y logros). Pro: todavía no existe. */
 export function useAvatarProgress(): Progress {
   const game = useGameState()
+  // Modo de pruebas: toda la ropa disponible para probarla
+  if (unlockAll)
+    return { level: 100, achievements: new Set(ACHIEVEMENTS.map((a) => a.id)), pro: true }
   return {
     level: game?.level.level ?? 1,
     achievements: new Set(game?.achievements.filter((a) => a.unlocked).map((a) => a.def.id) ?? []),

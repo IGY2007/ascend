@@ -25,7 +25,17 @@ import { backupService, nutritionService } from '@/services/local-data'
 import { formatDecimal } from '@/domain/numbers'
 import { toDateKey } from '@/domain/dates'
 import { isLocalMode } from '@/lib/env'
-import { getThemePref, setThemePref, THEME_PREFS, type ThemePref } from '@/lib/theme'
+import {
+  getPalette,
+  getThemePref,
+  PALETTES,
+  setPalette,
+  setThemePref,
+  THEME_PREFS,
+  type PalettePref,
+  type ThemePref,
+} from '@/lib/theme'
+import { setUnlockAll, unlockAll } from '@/lib/preview'
 import { lang, LANGS, setLanguage, t } from '@/i18n'
 import { cn } from '@/lib/utils'
 import { useLatestWeight, useLocalProfile, useNutritionGoal } from './hooks'
@@ -43,6 +53,7 @@ export function SettingsPage() {
   const [macrosOpen, setMacrosOpen] = useState(false)
   const [redoOpen, setRedoOpen] = useState(false)
   const [theme, setTheme] = useState<ThemePref>(getThemePref)
+  const [palette, setPaletteState] = useState<PalettePref>(getPalette)
 
   const exportBackup = async () => {
     const json = await backupService.exportJson()
@@ -146,6 +157,13 @@ export function SettingsPage() {
       })}
       <p className="mt-2 px-1 text-xs text-subtle">{se.themeHint}</p>
 
+      <Title>{se.palette}</Title>
+      {segmented(palette, PALETTES, se.palettes, (v) => {
+        setPaletteState(v)
+        setPalette(v)
+      })}
+      <p className="mt-2 px-1 text-xs text-subtle">{se.paletteHint}</p>
+
       <Title>{pr.language}</Title>
       {segmented(lang, LANGS, pr.languages, setLanguage)}
       <p className="mt-2 px-1 text-xs text-subtle">{pr.languageHint}</p>
@@ -169,6 +187,30 @@ export function SettingsPage() {
 
       {/* Solo mientras probamos la app: después se edita todo desde "Mis datos" */}
       <Title>{se.testing}</Title>
+      <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3">
+        <span className="min-w-0">
+          <span className="block font-medium">{se.unlockAll}</span>
+          <span className="block text-xs leading-snug text-muted">{se.unlockAllHint}</span>
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={unlockAll}
+          aria-label={se.unlockAll}
+          onClick={() => setUnlockAll(!unlockAll)}
+          className={cn(
+            'relative h-8 w-14 shrink-0 rounded-full transition-colors',
+            unlockAll ? 'bg-accent' : 'bg-card-2',
+          )}
+        >
+          <span
+            className={cn(
+              'absolute top-1 left-1 size-6 rounded-full bg-white shadow transition-transform',
+              unlockAll && 'translate-x-6',
+            )}
+          />
+        </button>
+      </div>
       <Button variant="ghost" block onClick={() => setRedoOpen(true)}>
         <RotateCcw />
         {pr.redo}

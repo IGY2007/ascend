@@ -1,7 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChevronLeft, ChevronRight, CloudCheck, List, Plus, Trash2, Trophy } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronLeft,
+  ChevronRight,
+  CloudCheck,
+  Flame,
+  List,
+  Plus,
+  Trash2,
+  Trophy,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Sheet } from '@/components/ui/sheet'
@@ -17,6 +28,8 @@ import { RestTimer, type RestState } from './RestTimer'
 import { Confetti } from '@/components/ui/confetti'
 import { formatDecimal } from '@/domain/numbers'
 import { ExerciseBlock } from './ExerciseBlock'
+import { WarmupSheet } from './WarmupSheet'
+import { warmupFor } from '@/domain/warmup'
 import { useWakeLock } from './use-wake-lock'
 import { exerciseName, routineText } from '@/i18n/names'
 
@@ -52,6 +65,7 @@ export function ActiveWorkoutPage() {
   const [rest, setRest] = usePersistedState<RestState | null>('ascend-rest', null)
   const [now, setNow] = useState(() => Date.now())
   const [listOpen, setListOpen] = useState(false)
+  const [warmupOpen, setWarmupOpen] = useState(false)
   const [pickerMode, setPickerMode] = useState<'add' | 'replace' | null>(null)
   const [finishOpen, setFinishOpen] = useState(false)
   const [discardOpen, setDiscardOpen] = useState(false)
@@ -129,6 +143,22 @@ export function ActiveWorkoutPage() {
       </header>
 
       <main className="mx-auto w-full max-w-lg flex-1 px-5 pt-4 pb-[calc(env(safe-area-inset-bottom)+11rem)]">
+        {completedTotal === 0 && exercises.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setWarmupOpen(true)}
+            className="mb-5 flex w-full items-center gap-3 rounded-2xl border border-accent/30 bg-accent/8 px-3 py-2.5 text-left"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-warning/15 text-warning">
+              <Flame className="size-5" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{t.warmup.cta}</span>
+              <span className="block text-sm text-muted">{t.warmup.ctaHint}</span>
+            </span>
+            <ChevronRight className="size-5 shrink-0 text-subtle" />
+          </button>
+        )}
         {!current ? (
           <div className="py-16 text-center">
             <p className="text-muted">{wk.noExercises}</p>
@@ -240,12 +270,23 @@ export function ActiveWorkoutPage() {
       </footer>
 
       {/* Lista de ejercicios: saltar, agregar, descartar */}
-      <Sheet open={listOpen} onOpenChange={setListOpen} title={wk.list}>
+      <Sheet
+        open={listOpen}
+        onOpenChange={setListOpen}
+        title={wk.list}
+        description={wk.reorderHint}
+      >
         <ol className="space-y-2 pt-1">
           {exercises.map((e, i) => {
             const done = e.sets.filter((s) => s.isCompleted).length
+            const move = async (dir: -1 | 1) => {
+              await workoutService.moveExercise(e.id, dir)
+              // El que estás haciendo sigue siendo el mismo aunque cambie de lugar
+              if (i === safeIndex) setIndex(i + dir)
+              else if (i + dir === safeIndex) setIndex(i)
+            }
             return (
-              <li key={e.id}>
+              <li key={e.id} className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -253,7 +294,7 @@ export function ActiveWorkoutPage() {
                     setListOpen(false)
                   }}
                   className={cn(
-                    'flex w-full items-center gap-3 rounded-2xl border px-3 py-2.5 text-left',
+                    'flex min-w-0 flex-1 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left',
                     i === safeIndex ? 'border-accent/50 bg-accent/10' : 'border-border bg-card',
                   )}
                 >
@@ -270,11 +311,43 @@ export function ActiveWorkoutPage() {
                     {done}/{e.sets.length}
                   </span>
                 </button>
+                <div className="flex shrink-0">
+                  <button
+                    type="button"
+                    disabled={i === 0}
+                    onClick={() => void move(-1)}
+                    aria-label={wk.moveUp}
+                    className="grid size-11 place-items-center rounded-xl text-muted active:bg-card-2 disabled:opacity-25"
+                  >
+                    <ArrowUp className="size-5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={i === exercises.length - 1}
+                    onClick={() => void move(1)}
+                    aria-label={wk.moveDown}
+                    className="grid size-11 place-items-center rounded-xl text-muted active:bg-card-2 disabled:opacity-25"
+                  >
+                    <ArrowDown className="size-5" />
+                  </button>
+                </div>
               </li>
             )
           })}
         </ol>
-        <Button variant="secondary" block className="mt-3" onClick={() => setPickerMode('add')}>
+        <Button
+          variant="secondary"
+          block
+          className="mt-3"
+          onClick={() => {
+            setListOpen(false)
+            setWarmupOpen(true)
+          }}
+        >
+          <Flame />
+          {t.warmup.open}
+        </Button>
+        <Button variant="secondary" block className="mt-2" onClick={() => setPickerMode('add')}>
           <Plus />
           {t.workouts.addExercise}
         </Button>
@@ -288,6 +361,12 @@ export function ActiveWorkoutPage() {
           {wk.discard}
         </Button>
       </Sheet>
+
+      <WarmupSheet
+        open={warmupOpen}
+        onOpenChange={setWarmupOpen}
+        suggested={warmupFor(exercises.map((e) => e.exercise?.primaryMuscle))}
+      />
 
       <ExercisePicker
         open={pickerMode !== null}

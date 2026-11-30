@@ -172,6 +172,55 @@ export const workoutService = {
     return id
   },
 
+  /**
+   * Entreno combinado para recuperar la semana: los primeros ejercicios (los más importantes)
+   * de cada rutina. Queda registrado con la última rutina, así la rotación sigue bien.
+   */
+  async startCombined(templateIds: string[], perRoutine: number): Promise<string> {
+    const existing = await workoutService.active()
+    if (existing) return existing.id
+    const tpls = (await db.templates.bulkGet(templateIds)).filter((x) => !!x)
+    if (tpls.length === 0) throw new Error('Rutina inexistente')
+    const id = uuid()
+    await db.transaction(
+      'rw',
+      [db.sessions, db.sessionExercises, db.exerciseSets, db.templateExercises, db.exercises],
+      async () => {
+        await db.sessions.add({
+          id,
+          ...base(),
+          templateId: tpls.at(-1)!.id,
+          name: tpls.map((x) => x.name).join(' + '),
+          startedAt: now(),
+          completedAt: null,
+          durationSeconds: null,
+          status: 'in_progress',
+          notes: null,
+        })
+        let position = 0
+        const used = new Set<string>()
+        for (const tpl of tpls) {
+          const items = (
+            await db.templateExercises.where('templateId').equals(tpl.id).sortBy('position')
+          )
+            .filter((i) => !used.has(i.exerciseId))
+            .slice(0, perRoutine)
+          const exercises = await exercisesService.mapByIds(items.map((i) => i.exerciseId))
+          for (const item of items) {
+            const exercise = exercises.get(item.exerciseId)
+            if (!exercise) continue
+            used.add(item.exerciseId)
+            await createSessionExercise(id, exercise, position++, {
+              ...item,
+              targetSets: Math.min(item.targetSets ?? 3, 3),
+            })
+          }
+        }
+      },
+    )
+    return id
+  },
+
   async startEmpty(name: string): Promise<string> {
     const existing = await workoutService.active()
     if (existing) return existing.id
@@ -508,6 +557,20 @@ export const workoutService = {
         })
       }
     }
+  },
+
+  /** Las próximas n rutinas de la rotación, empezando por la que toca. */
+  async upcomingTemplateIds(n: number): Promise<string[]> {
+    const templates = (await db.templates.orderBy('position').toArray()).filter(
+      (t) => t.inRotation !== false,
+    )
+    const out: string[] = []
+    let current = await workoutService.nextTemplateId()
+    while (current && out.length < Math.min(n, templates.length)) {
+      out.push(current)
+      current = nextInRotation(templates, current)?.id ?? null
+    }
+    return out
   },
 
   /** Rutina que toca en la rotación (la que sigue a la última completada). */

@@ -110,7 +110,16 @@ describe('rachas y logros', () => {
   })
 
   it('cuerpo completo cuenta grupos distintos dentro del mismo mes', () => {
-    const muscles = ['chest', 'back', 'shoulders', 'biceps', 'quads', 'calves', 'abs'] as const
+    const muscles = [
+      'chest',
+      'back',
+      'shoulders',
+      'biceps',
+      'quads',
+      'hamstrings',
+      'calves',
+      'abs',
+    ] as const
     const f: Facts = {
       ...empty,
       exerciseSets: muscles.map((m, i) => ({
@@ -122,7 +131,7 @@ describe('rachas y logros', () => {
         sets: 3,
       })) as unknown as Facts['exerciseSets'],
     }
-    expect(totalsOf(f).groupsInAMonth).toBe(7)
+    expect(totalsOf(f).groupsInAMonth).toBe(8)
   })
 })
 
@@ -174,7 +183,7 @@ describe('músculos', () => {
     const chest = stats.find((s) => s.stat === 'chest')!
     expect(chest.level).toBe(3) // 16 ≤ 20 < 36
     expect(chest.readiness).toBe('recovering')
-    expect(stats.find((s) => s.stat === 'legs')!.readiness).toBe('cold')
+    expect(stats.find((s) => s.stat === 'quads')!.readiness).toBe('cold')
     expect(stats.find((s) => s.stat === 'back')!.readiness).toBe('untrained')
     expect(laggingStat(stats)?.sets).toBe(0)
   })

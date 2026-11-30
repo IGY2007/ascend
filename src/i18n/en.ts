@@ -303,6 +303,25 @@ export const en = {
     timed: 'Measured by time (e.g. plank)',
     save: 'Create and use',
   },
+  guide: {
+    title: (name: string) => `I’m ${name}, your guide!`,
+    body: {
+      zeus: 'I came down from Olympus to train with you. You lift, I share what works, and together we climb, camp by camp, to the top.',
+      atenea:
+        'I came down from Olympus to train with you. You lift, I teach you what works, and together we climb, camp by camp, to the top.',
+    },
+    go: 'Let’s go!',
+  },
+  catchUp: {
+    title: 'Catch up on your week',
+    body: (needed: number, days: number) =>
+      `You still need ${needed} workouts and ${days === 1 ? 'there is 1 day left' : `there are ${days} days left`}. No problem: let’s combine what’s missing.`,
+    combo: 'Today, combined:',
+    how: (n: number) =>
+      `We take the first ${n} exercises of each routine (the most important ones), 3 sets each. It runs a bit longer, so drink water and rest well between sets.`,
+    start: 'Start combined workout',
+    homeLine: (needed: number) => `${needed} workouts to go: see how to catch up`,
+  },
   warmup: {
     title: 'Warm-up',
     intro: 'Pick how many minutes and I’ll guide you step by step.',
@@ -550,6 +569,7 @@ export const en = {
     prevMonth: 'Previous month',
     nextMonth: 'Next month',
     legendWorkout: 'Workout',
+    legendRest: 'Rest',
     legendCardio: 'Cardio',
     legendWater: 'Water goal',
     monthStats: (workouts: number, cardio: number) =>
@@ -630,7 +650,7 @@ export const en = {
       volume_1000t: { title: 'Mountain mover', desc: 'Lift 1,000,000 kg in total' },
       club_60: { title: '60 club', desc: 'Lift 60 kg on any exercise' },
       club_100: { title: '100 club', desc: 'Lift 100 kg on any exercise' },
-      complete_body: { title: 'Full body', desc: 'Train all 7 muscle groups in one month' },
+      complete_body: { title: 'Full body', desc: 'Train all 8 muscle groups in one month' },
       early_bird: { title: 'Early bird', desc: 'Train 5 times before 8 am' },
       night_owl: { title: 'Night owl', desc: 'Train 5 times after 9 pm' },
       weekend_warrior: { title: 'Weekend warrior', desc: 'Train 10 times on weekends' },
@@ -665,7 +685,8 @@ export const en = {
         back: 'Back',
         shoulders: 'Shoulders',
         arms: 'Arms',
-        legs: 'Legs',
+        quads: 'Quads',
+        hamstrings: 'Hamstrings',
         calves: 'Calves',
         core: 'Core',
       },

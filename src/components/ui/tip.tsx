@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { Mascot, type MascotMood } from '@/features/avatar/Mascot'
+import type { MascotMood } from '@/features/avatar/Mascot'
+import { Guide } from '@/features/guide/Guide'
+import { useGuide } from '@/features/guide/guide-data'
 import { cn } from '@/lib/utils'
-import { t } from '@/i18n'
 
 /**
- * Volt te habla desde un costadito: consejos, datos y comentarios, en un globito de diálogo.
+ * Tu guía (Zeus o Atenea; Volt mientras no estén las ilustraciones) te habla desde un costadito: consejos, datos y comentarios, en un globito de diálogo.
  */
 export function Tip({
   children,
@@ -19,6 +20,7 @@ export function Tip({
   /** Sin la carita de Volt (cuando Volt ya está en pantalla). */
   bare?: boolean
 }) {
+  const guide = useGuide()
   return (
     <motion.div
       initial={{ opacity: 0, y: 6 }}
@@ -26,9 +28,9 @@ export function Tip({
       transition={{ duration: 0.3, delay: 0.1 }}
       className={cn('flex items-end gap-2.5', className)}
     >
-      {!bare && <Mascot size={40} mood={mood} className="mb-0.5" />}
+      {!bare && <Guide size={52} mood={mood} className="mb-0.5" />}
       <div className="relative min-w-0 flex-1 rounded-2xl rounded-bl-md border border-accent/25 bg-accent/8 px-4 py-3">
-        <p className="text-xs font-semibold text-accent-2">{t.mascot.name}</p>
+        <p className="text-xs font-semibold text-accent-2">{guide.name}</p>
         <div className="mt-0.5 text-sm leading-relaxed text-muted">{children}</div>
       </div>
     </motion.div>

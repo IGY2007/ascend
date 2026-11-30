@@ -15,6 +15,7 @@ import {
 } from '@/features/profile/hooks'
 import { ActiveWorkoutBanner } from '@/features/workout/ActiveWorkoutBanner'
 import { useStartWorkout } from '@/features/workout/use-start-workout'
+import { CatchUpCard } from '@/features/workout/CatchUpCard'
 import { CardioSheet } from '@/features/activity/CardioSheet'
 import { daysBetween, startOfWeek, toDateKey } from '@/domain/dates'
 import type { TemplateWithExercises } from '@/services/local-data'
@@ -95,6 +96,7 @@ export function WorkoutsPage() {
         <EmptyState icon={ListChecks} title={w.emptyTitle} description={w.emptyBody} />
       ) : (
         <>
+          {!active && <CatchUpCard className="mb-4" />}
           {/* La que toca */}
           {next && !active && (
             <Card highlight>

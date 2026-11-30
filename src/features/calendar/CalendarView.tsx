@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Moon } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { MonthRecap } from '@/features/game/MonthRecap'
-import { useCalendarRange } from '@/features/profile/hooks'
+import { useCalendarRange, useLocalProfile } from '@/features/profile/hooks'
 import { monthGrid } from '@/services/calendar'
 import { fromDateKey, toDateKey } from '@/domain/dates'
 import { cn } from '@/lib/utils'
@@ -22,6 +22,8 @@ export function CalendarView() {
   })
   const cells = monthGrid(cursor.year, cursor.month)
   const days = useCalendarRange(cells[0]!.date, cells.at(-1)!.date)
+  const profile = useLocalProfile()
+  const since = profile?.completedAt ? toDateKey(new Date(profile.completedAt)) : today
   const isCurrentMonth =
     cursor.year === new Date().getFullYear() && cursor.month === new Date().getMonth()
 
@@ -78,6 +80,8 @@ export function CalendarView() {
             const cardio = (info?.cardioMinutes ?? 0) > 0
             const future = date > today
             const isToday = date === today
+            // Días que no entrenaste (desde que empezaste a usar la app): descanso, con lunita
+            const rested = !trained && !cardio && inMonth && date < today && date >= since
             const label = c.openDay(formatLongDate(fromDateKey(date)))
             const body = (
               <>
@@ -91,8 +95,9 @@ export function CalendarView() {
                 >
                   {fromDateKey(date).getDate()}
                 </span>
-                <span className="flex h-1.5 items-center gap-1" aria-hidden>
+                <span className="flex h-2.5 items-center gap-1" aria-hidden>
                   {cardio && <span className="size-2 rounded-full bg-cardio" />}
+                  {rested && <Moon className="size-2.5 fill-current text-gold" />}
                 </span>
               </>
             )
@@ -127,6 +132,10 @@ export function CalendarView() {
           <span className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-cardio" />
             {c.legendCardio}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Moon className="size-3 fill-current text-gold" />
+            {c.legendRest}
           </span>
         </div>
       </Card>

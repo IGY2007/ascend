@@ -277,7 +277,8 @@ export const MONTH_MAX_SETS: Record<Stat, number> = {
   back: 48,
   shoulders: 40,
   arms: 48,
-  legs: 48,
+  quads: 40,
+  hamstrings: 32,
   calves: 32,
   core: 32,
 }

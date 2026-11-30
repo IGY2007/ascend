@@ -55,7 +55,9 @@ export const AvatarFigure = memo(function AvatarFigure({
   const shorts = SHORTS_COLORS[avatar.shortsColor] ?? SHORTS_COLORS[0]
   const shoes = SHOES_COLORS[avatar.shoesColor] ?? SHOES_COLORS[0]
   const female = avatar.body === 'female'
-  const { chest: c, back: b, shoulders: s, arms: a, legs: l, calves: k, core: o } = body
+  const { chest: c, back: b, shoulders: s, arms: a, calves: k, core: o } = body
+  // El muslo crece con cuádriceps e isquios (adelante y atrás de la pierna)
+  const l = (body.quads + body.hamstrings) / 2
 
   // Proporciones: en V para él, reloj de arena para ella. Todo crece con lo entrenado.
   const tw = female ? 21 + 6 * c + 7 * b : 25 + 9 * c + 10 * b

@@ -42,7 +42,9 @@ import { recommendedSplit } from '@/domain/routine-generator'
 import { bmi } from '@/domain/body-metrics'
 import { formatDecimal } from '@/domain/numbers'
 import { Tip } from '@/components/ui/tip'
-import { Mascot, type MascotMood, type MascotPose } from '@/features/avatar/Mascot'
+import type { MascotMood, MascotPose } from '@/features/avatar/Mascot'
+import { GUIDE_INTRO_KEY } from '@/features/guide/guide-data'
+import { OnboardingBackdrop, type Scene } from './OnboardingBackdrop'
 import { AvatarFigure } from '@/features/avatar/AvatarFigure'
 import { AvatarEditor } from '@/features/avatar/AvatarEditor'
 import { sanitizeAvatar } from '@/domain/avatar'
@@ -97,7 +99,7 @@ const PREFS: [EquipmentPref, LucideIcon][] = [
   ['mixed', Shuffle],
 ]
 
-/** La pose y la cara de Volt en cada pregunta. */
+/** La pose y la cara del guía en cada pregunta (para cuando estén las poses ilustradas). */
 const POSE: Partial<Record<Step, [MascotPose, MascotMood]>> = {
   name: ['wave', 'happy'],
   sex: ['think', 'happy'],
@@ -113,6 +115,19 @@ const POSE: Partial<Record<Step, [MascotPose, MascotMood]>> = {
   place: ['point', 'proud'],
 }
 const L = t.labels
+
+/** Escena griega del fondo según la parte del cuestionario. */
+const SCENE_OF: Partial<Record<Step, Scene>> = {
+  goal: 'colosseum',
+  activity: 'colosseum',
+  experience: 'colosseum',
+  days: 'colosseum',
+  split: 'olympus',
+  injuries: 'olympus',
+  preference: 'olympus',
+  place: 'olympus',
+  summary: 'olympus',
+}
 
 const inRange = (v: number | null | undefined, min: number, max: number) =>
   typeof v === 'number' && v >= min && v <= max
@@ -245,6 +260,8 @@ export function OnboardingPage() {
         targetWeightKg: draft.targetWeightKg ?? null,
       })
       toast.success(t.onboarding.summaryTitle)
+      // Al llegar al inicio, cae tu guía (Zeus o Atenea) con un rayo
+      if (!existing) localStorage.setItem(GUIDE_INTRO_KEY, 'pending')
       navigate('/', { replace: true })
     } catch (e) {
       console.error(e)
@@ -272,6 +289,7 @@ export function OnboardingPage() {
         aria-hidden
         className="pointer-events-none absolute -top-48 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-accent/12 blur-[110px]"
       />
+      <OnboardingBackdrop scene={SCENE_OF[step] ?? 'temple'} />
 
       {showChrome && (
         <header className="relative mx-auto flex w-full max-w-md items-center gap-3 px-4 pt-3">
@@ -312,24 +330,7 @@ export function OnboardingPage() {
             {step === 'welcome' && (
               <div className="flex flex-1 flex-col justify-center">
                 <Logo className="mb-8 size-11" />
-                <div className="flex items-end gap-3">
-                  <motion.div
-                    initial={{ scale: 0.6, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: 'spring', stiffness: 260, damping: 16 }}
-                  >
-                    <Mascot size={96} wave mood="happy" />
-                  </motion.div>
-                  <motion.p
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.35 }}
-                    className="mb-6 min-w-0 flex-1 rounded-2xl rounded-bl-md border border-accent/30 bg-accent/10 px-4 py-3 text-[0.95rem] leading-relaxed"
-                  >
-                    {t.mascot.welcome}
-                  </motion.p>
-                </div>
-                <h1 className="mt-10 text-[2.1rem] leading-tight font-bold tracking-tight">
+                <h1 className="text-[2.1rem] leading-tight font-bold tracking-tight">
                   {o.welcomeTitle}
                 </h1>
                 <p className="mt-4 text-[1.05rem] leading-relaxed text-muted">{o.welcomeBody}</p>
@@ -782,32 +783,18 @@ export function OnboardingPage() {
 function Question({
   title,
   hint,
-  pose = 'idle',
-  mood = 'happy',
   children,
 }: {
   title: string
   hint?: string
+  /** Pose del guía (se usará cuando haya poses ilustradas). */
   pose?: MascotPose
   mood?: MascotMood
   children: ReactNode
 }) {
   return (
     <div>
-      {/* Volt hace la pregunta */}
-      <div className="flex items-end gap-2">
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 18 }}
-          className="-ml-2"
-        >
-          <Mascot size={78} pose={pose} mood={mood} bounce />
-        </motion.div>
-        <div className="mb-6 min-w-0 flex-1 rounded-2xl rounded-bl-md border border-accent/30 bg-accent/10 px-4 py-3">
-          <h1 className="text-[1.4rem] leading-tight font-bold tracking-tight">{title}</h1>
-        </div>
-      </div>
+      <h1 className="text-[1.65rem] leading-tight font-bold tracking-tight">{title}</h1>
       {hint && <p className="mt-2 text-[0.95rem] text-muted">{hint}</p>}
       <div className="mt-6">{children}</div>
     </div>

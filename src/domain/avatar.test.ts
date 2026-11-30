@@ -60,15 +60,15 @@ describe('personaje', () => {
     const sets = monthSets(facts, 2026, 10)
     expect(sets.chest).toBe(24)
     expect(sets.arms).toBe(24)
-    expect(sets.legs).toBe(0) // la sentadilla fue en octubre
-    expect(monthSets(facts, 2026, 9).legs).toBe(30)
+    expect(sets.quads).toBe(0) // la sentadilla fue en octubre
+    expect(monthSets(facts, 2026, 9).quads).toBe(30)
   })
 
   it('crece con curva suave y tope en 1', () => {
-    const body = bodyFromSets({ ...EMPTY_BODY, chest: 12, arms: 48, legs: 500 })
+    const body = bodyFromSets({ ...EMPTY_BODY, chest: 12, arms: 48, quads: 500 })
     expect(body.chest).toBeCloseTo(0.5)
     expect(body.arms).toBe(1)
-    expect(body.legs).toBe(1)
+    expect(body.quads).toBe(1)
     expect(body.back).toBe(0)
   })
 

@@ -4,7 +4,7 @@ import { Mountain } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Confetti } from '@/components/ui/confetti'
 import { Sheet } from '@/components/ui/sheet'
-import { Mascot } from '@/features/avatar/Mascot'
+import { Guide } from '@/features/guide/Guide'
 import { useGameState } from '@/features/profile/hooks'
 import { CAMPS } from '@/domain/journey'
 import { t } from '@/i18n'
@@ -43,7 +43,7 @@ export function CampWatcher() {
       <Sheet open={!!camp} onOpenChange={(o) => !o && setShown(null)} title={j.reached}>
         {camp && text && (
           <div className="flex flex-col items-center pt-2 pb-1 text-center">
-            <Mascot size={110} pose="cheer" mood="proud" bounce />
+            <Guide size={140} pose="cheer" mood="proud" bounce />
             <p className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-success">
               <Mountain className="size-4" />
               {j.arrived} · {j.campOf((shown ?? 0) + 1, CAMPS.length)}

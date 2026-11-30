@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
-import { Check, Moon, Target } from 'lucide-react'
+import { Check, ChevronRight, Moon, Shuffle, Target } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { ProgressRing } from '@/components/ui/progress-ring'
 import { Skeleton } from '@/components/ui/skeleton'
 import { challengeLabel } from '@/features/game/challenge-label'
+import { useCatchUp } from '@/features/workout/use-catch-up'
 import { useGameState, useHistory, useLocalProfile } from '@/features/profile/hooks'
 import { XP } from '@/domain/gamification'
 import { addDays, startOfWeek, toDateKey } from '@/domain/dates'
@@ -23,6 +24,7 @@ export function WeekCard({ className }: { className?: string }) {
   const game = useGameState()
   const history = useHistory()
   const profile = useLocalProfile()
+  const catchUp = useCatchUp()
   if (!game || history === undefined)
     return <Skeleton className={cn('h-72 rounded-[var(--radius-card)]', className)} />
 
@@ -155,6 +157,16 @@ export function WeekCard({ className }: { className?: string }) {
           )
         })}
       </div>
+      {catchUp && (
+        <Link
+          to="/workouts"
+          className="mt-3 flex items-center gap-2 rounded-xl bg-accent/10 px-3 py-2.5 text-sm font-medium"
+        >
+          <Shuffle className="size-4 shrink-0 text-accent-2" />
+          <span className="min-w-0 flex-1">{t.catchUp.homeLine(catchUp.needed)}</span>
+          <ChevronRight className="size-4 shrink-0 text-subtle" />
+        </Link>
+      )}
     </Card>
   )
 }

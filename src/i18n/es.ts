@@ -304,6 +304,25 @@ export const es: Messages = {
     timed: 'Se mide por tiempo (ej.: plancha)',
     save: 'Crear y usar',
   },
+  guide: {
+    title: (name: string) => `¡Soy ${name}, tu guía!`,
+    body: {
+      zeus: 'Bajé del Olimpo para acompañarte. Vos entrenás, yo te cuento lo que sirve y juntos subimos, campamento por campamento, hasta la cima.',
+      atenea:
+        'Bajé del Olimpo para acompañarte. Vos entrenás, yo te enseño lo que sirve y juntas subimos, campamento por campamento, hasta la cima.',
+    },
+    go: '¡Vamos!',
+  },
+  catchUp: {
+    title: 'Recuperá la semana',
+    body: (needed: number, days: number) =>
+      `Te faltan ${needed} entrenos y ${days === 1 ? 'queda 1 día' : `quedan ${days} días`}. No pasa nada: juntamos lo que te falta.`,
+    combo: 'Hoy, combinado:',
+    how: (n: number) =>
+      `Tomamos los ${n} primeros ejercicios de cada rutina (los más importantes), con 3 series cada uno. Es un poco más largo, así que tomá agua y descansá bien entre series.`,
+    start: 'Empezar entreno combinado',
+    homeLine: (needed: number) => `Te faltan ${needed} entrenos: mirá cómo recuperar la semana`,
+  },
   warmup: {
     title: 'Calentamiento',
     intro: 'Elegí cuántos minutos y te voy guiando paso a paso.',
@@ -561,6 +580,7 @@ export const es: Messages = {
     nextMonth: 'Mes siguiente',
     legendWorkout: 'Entrenamiento',
     legendCardio: 'Cardio',
+    legendRest: 'Descanso',
     legendWater: 'Agua cumplida',
     monthStats: (workouts: number, cardio: number) =>
       `${workouts} ${workouts === 1 ? 'entrenamiento' : 'entrenamientos'} · ${cardio} cardio`,
@@ -642,7 +662,7 @@ export const es: Messages = {
       club_100: { title: 'Club de los 100', desc: 'Levantá 100 kg en cualquier ejercicio' },
       complete_body: {
         title: 'Cuerpo completo',
-        desc: 'Entrená los 7 grupos musculares en un mes',
+        desc: 'Entrená los 8 grupos musculares en un mes',
       },
       early_bird: { title: 'Madrugador', desc: 'Entrená 5 veces antes de las 8' },
       night_owl: { title: 'Búho', desc: 'Entrená 5 veces después de las 21' },
@@ -678,7 +698,8 @@ export const es: Messages = {
         back: 'Espalda',
         shoulders: 'Hombros',
         arms: 'Brazos',
-        legs: 'Piernas',
+        quads: 'Cuádriceps',
+        hamstrings: 'Isquios',
         calves: 'Gemelos',
         core: 'Core',
       },

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
-import { Mascot, type MascotMood, type MascotPose } from './Mascot'
+import type { MascotMood, MascotPose } from './Mascot'
+import { Guide } from '@/features/guide/Guide'
+import { useGuide } from '@/features/guide/guide-data'
 import {
   useGameState,
   useHistory,
@@ -33,6 +35,7 @@ const LEGS = /leg|lower|pierna|inferior/i
  */
 export function VoltBuddy() {
   const { pathname } = useLocation()
+  const guide = useGuide()
   const history = useHistory()
   const game = useGameState()
   const profile = useLocalProfile()
@@ -59,7 +62,8 @@ export function VoltBuddy() {
     const next = templates?.find((x) => x.id === nextId)
     const legsNext = !!next && LEGS.test(next.name)
     const legsLagging =
-      game.monthBody.legs + 0.35 < Math.max(game.monthBody.chest, game.monthBody.arms)
+      (game.monthBody.quads + game.monthBody.hamstrings) / 2 + 0.35 <
+      Math.max(game.monthBody.chest, game.monthBody.arms)
 
     const pool: Line[] = []
     if (doneWeek >= goal) pool.push({ text: b.weekDone, pose: 'cheer', mood: 'proud' })
@@ -132,10 +136,10 @@ export function VoltBuddy() {
           className="fixed right-2 bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] z-40 flex max-w-[min(22rem,calc(100vw-1rem))] items-end gap-1 text-left md:bottom-6"
         >
           <span className="mb-6 rounded-2xl rounded-br-md border border-accent/40 bg-card-2/95 px-3.5 py-2.5 text-sm leading-snug shadow-[0_12px_40px_-12px_rgb(0_0_0/0.6)] backdrop-blur">
-            <span className="block text-xs font-semibold text-accent-2">{t.mascot.name}</span>
+            <span className="block text-xs font-semibold text-accent-2">{guide.name}</span>
             {shown.text}
           </span>
-          <Mascot size={74} pose={shown.pose} mood={shown.mood} bounce />
+          <Guide size={104} pose={shown.pose} mood={shown.mood} bounce />
         </motion.button>
       )}
     </AnimatePresence>

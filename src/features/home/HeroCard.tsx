@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import { StreakBadge } from '@/features/game/StreakBadge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AvatarFigure } from '@/features/avatar/AvatarFigure'
-import { Mascot } from '@/features/avatar/Mascot'
+import { Guide } from '@/features/guide/Guide'
 import { bodyComment } from '@/features/avatar/body-comment'
 import { useAvatar, useGameState, useLocalProfile } from '@/features/profile/hooks'
 import { t } from '@/i18n'
@@ -74,14 +74,14 @@ export function HeroCard({ trainedToday }: { trainedToday: boolean }) {
           </div>
           <p className="mt-1 num text-[0.7rem] text-muted">{g.xp(level.into, level.needed)}</p>
 
-          {/* Volt comenta */}
+          {/* Tu guía comenta */}
           <div className="mt-auto pt-3">
             <p className="rounded-2xl rounded-br-md bg-bg-2/80 px-3 py-2 text-[0.8rem] leading-snug text-fg">
               {bodyComment(game.monthBody, game.monthSets)}
             </p>
             <div className="-mt-1 flex justify-end">
-              <Mascot
-                size={78}
+              <Guide
+                size={104}
                 pose={trainedToday ? 'cheer' : 'flex'}
                 mood={trainedToday ? 'proud' : 'wink'}
                 bounce

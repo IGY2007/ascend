@@ -270,7 +270,7 @@ export interface Totals {
   earlySessions: number
   lateSessions: number
   weekendSessions: number
-  /** Máximo de grupos musculares distintos entrenados en un mismo mes (de 7). */
+  /** Máximo de grupos musculares distintos entrenados en un mismo mes (de 8). */
   groupsInAMonth: number
 }
 
@@ -307,7 +307,8 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'volume_1000t', icon: 'weight', target: 1_000_000, value: (t) => t.volume },
   { id: 'club_60', icon: 'trophy', target: 60, value: (t) => t.maxLift },
   { id: 'club_100', icon: 'trophy', target: 100, value: (t) => t.maxLift },
-  { id: 'complete_body', icon: 'body', target: 7, value: (t) => t.groupsInAMonth },
+  // 8 = todos los grupos de la ficha (STATS)
+  { id: 'complete_body', icon: 'body', target: 8, value: (t) => t.groupsInAMonth },
   { id: 'early_bird', icon: 'sunrise', target: 5, value: (t) => t.earlySessions },
   { id: 'night_owl', icon: 'moon', target: 5, value: (t) => t.lateSessions },
   { id: 'weekend_warrior', icon: 'calendar', target: 10, value: (t) => t.weekendSessions },
@@ -461,8 +462,18 @@ export function completedChallenges(f: Facts, today: string): number {
 
 // ---------------------------------------------------------------- niveles por músculo
 
-export type Stat = 'chest' | 'back' | 'shoulders' | 'arms' | 'legs' | 'calves' | 'core'
-export const STATS: Stat[] = ['chest', 'back', 'shoulders', 'arms', 'legs', 'calves', 'core']
+export type Stat =
+  'chest' | 'back' | 'shoulders' | 'arms' | 'quads' | 'hamstrings' | 'calves' | 'core'
+export const STATS: Stat[] = [
+  'chest',
+  'back',
+  'shoulders',
+  'arms',
+  'quads',
+  'hamstrings',
+  'calves',
+  'core',
+]
 
 const STAT_OF: Partial<Record<MuscleGroup, Stat>> = {
   chest: 'chest',
@@ -471,9 +482,10 @@ const STAT_OF: Partial<Record<MuscleGroup, Stat>> = {
   biceps: 'arms',
   triceps: 'arms',
   forearms: 'arms',
-  quads: 'legs',
-  hamstrings: 'legs',
-  glutes: 'legs',
+  quads: 'quads',
+  hamstrings: 'hamstrings',
+  // Glúteos van con los isquios: la cadena de atrás de la pierna
+  glutes: 'hamstrings',
   calves: 'calves',
   abs: 'core',
 }

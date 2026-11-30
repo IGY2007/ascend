@@ -30,7 +30,7 @@ describe('índice de fuerza', () => {
         fact('2026-11-01', 'squat', 100, 'quads'),
         fact('2026-11-08', 'squat', 120, 'quads'),
       ],
-      'legs',
+      'quads',
     )
     expect(pts.map((p) => Math.round(p.value))).toEqual([100, 120])
   })

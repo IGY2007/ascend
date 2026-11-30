@@ -56,7 +56,7 @@ export function CampWatcher() {
               className="mt-5"
               onClick={() => {
                 setShown(null)
-                navigate('/journey')
+                navigate('/olympus')
               }}
             >
               {j.read}

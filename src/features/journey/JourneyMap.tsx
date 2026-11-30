@@ -1,18 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowUp } from 'lucide-react'
-import { Apple, BookOpen, Brain, Crown, Dumbbell, Lock, Moon, type LucideIcon } from 'lucide-react'
+import {
+  Apple,
+  ArrowUp,
+  BookOpen,
+  Brain,
+  Crown,
+  Dumbbell,
+  Landmark,
+  Lock,
+  Moon,
+  type LucideIcon,
+} from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AvatarFigure } from '@/features/avatar/AvatarFigure'
 import { useAvatar, useGameState } from '@/features/profile/hooks'
 import { CAMPS, type CampId, type CampKind } from '@/domain/journey'
+import { ARENAS, arenaIndex, arenaTo } from '@/domain/arenas'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 import { unlockAll } from '@/lib/preview'
 import { CampSheet } from './CampSheet'
 
 const j = t.journey
+const o = t.olympus
 const ROW = 112
+const GAP = 64 // espacio para el cartel de cada arena
 const TOP = 230 // lugar para el templo del Olimpo
 
 const KIND_ICON: Record<CampKind, LucideIcon> = {
@@ -55,8 +68,23 @@ export function JourneyMap() {
   const seenLevel = unlockAll ? 100 : level.level
   // De arriba (Olimpo) hacia abajo (base)
   const rows = [...CAMPS].map((c, idx) => ({ camp: c, idx })).reverse()
-  const height = TOP + rows.length * ROW + 40
-  const yAt = (r: number) => TOP + r * ROW + ROW / 2
+  // Arenas: cada una arranca con un cartel entre sus campamentos y los de la arena de abajo
+  const arenaOfRow = rows.map((r) => arenaIndex(r.camp.level))
+  const gapsBefore: number[] = []
+  for (let r = 0, n = 0; r < rows.length; r++) {
+    if (r > 0 && arenaOfRow[r] !== arenaOfRow[r - 1]) n++
+    gapsBefore.push(n)
+  }
+  const gaps = gapsBefore.at(-1) ?? 0
+  const height = TOP + rows.length * ROW + gaps * GAP + 40
+  const yAt = (r: number) => TOP + r * ROW + ROW / 2 + gapsBefore[r]! * GAP
+  // Un cartel por arena, como título arriba de sus campamentos
+  const banners = ARENAS.map((arena, a) => {
+    const firstRow = arenaOfRow.indexOf(a)
+    if (firstRow < 0) return null
+    const y = yAt(firstRow) - ROW / 2 - GAP / 2
+    return { arena, a, y }
+  }).filter((b) => b !== null)
   const pts = rows.map((_, r) => ({ x: xAt(r), y: yAt(r) }))
   const pathOf = (list: { x: number; y: number }[]) =>
     list
@@ -153,6 +181,39 @@ export function JourneyMap() {
           />
         )}
       </svg>
+
+      {/* Carteles de las arenas */}
+      {banners.map(({ arena, a, y }) => {
+        const open = seenLevel >= arena.from
+        return (
+          <div
+            key={arena.id}
+            className="absolute inset-x-0 flex justify-center px-4"
+            style={{ top: y - 18 }}
+          >
+            <span
+              className={cn(
+                'flex h-9 max-w-full items-center gap-2 rounded-full border px-3.5 text-xs font-semibold shadow-sm backdrop-blur',
+                open
+                  ? 'border-gold/60 bg-card/90 text-fg'
+                  : 'border-accent/25 bg-card/80 text-muted',
+              )}
+            >
+              {open ? (
+                <Landmark className="size-4 shrink-0 text-success" />
+              ) : (
+                <Lock className="size-3.5 shrink-0" />
+              )}
+              <span className="truncate">
+                {o.arena(a + 1)} · {o.arenas[arena.id]}
+              </span>
+              <span className="shrink-0 num font-medium text-subtle">
+                {o.levels(arena.from, arenaTo(a))}
+              </span>
+            </span>
+          </div>
+        )
+      })}
 
       {/* Checkpoints */}
       {rows.map(({ camp, idx }, r) => {

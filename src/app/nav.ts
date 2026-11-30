@@ -1,4 +1,4 @@
-import { Apple, Dumbbell, House, TrendingUp, UserRound, type LucideIcon } from 'lucide-react'
+import { Dumbbell, House, Landmark, TrendingUp, UserRound, type LucideIcon } from 'lucide-react'
 import { t } from '@/i18n'
 
 export interface NavItem {
@@ -11,7 +11,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: t.nav.home, icon: House },
   { to: '/workouts', label: t.nav.workouts, icon: Dumbbell },
+  { to: '/olympus', label: t.nav.olympus, icon: Landmark },
   { to: '/progress', label: t.nav.progress, icon: TrendingUp },
-  { to: '/nutrition', label: t.nav.nutrition, icon: Apple },
   { to: '/profile', label: t.nav.profile, icon: UserRound },
 ]

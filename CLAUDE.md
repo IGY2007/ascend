@@ -111,7 +111,7 @@ Hay **modo claro** (Ajustes → Apariencia: automático / oscuro / claro): mismo
 
 Tipografía moderna (Inter o Geist), números tabulares en los datos. Esquinas suaves, espaciado generoso, animaciones cortas y funcionales. Evitar: gradientes por todos lados, colores saturados, cards innecesarias, emojis como íconos, aspecto de plantilla genérica.
 
-Navegación: barra inferior en móvil (Home, Workouts, Progress, Nutrition, Profile); sidebar compacta en desktop. Las secciones que todavía no existen **no se muestran** (o aparecen deshabilitadas con la etiqueta "Próximamente"). Nunca botones decorativos que parezcan funcionales.
+Navegación: barra inferior en móvil (Inicio, Entrenar, Olimpo, Progreso, Perfil; Nutrición vive dentro de Perfil); sidebar compacta en desktop. El Olimpo tiene el camino por 10 arenas (`src/domain/arenas.ts`) y la liga semanal por laureles (vista previa hasta tener cuentas). Las secciones que todavía no existen **no se muestran** (o aparecen deshabilitadas con la etiqueta "Próximamente"). Nunca botones decorativos que parezcan funcionales.
 
 ## Seguridad
 

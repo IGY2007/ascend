@@ -1,5 +1,7 @@
 import { Link } from 'react-router'
 import {
+  Apple,
+  ChevronRight,
   Dumbbell,
   Flame,
   Mountain,
@@ -22,7 +24,7 @@ import { PhotoGrid } from '@/features/gallery/PhotoGrid'
 import { usePhotos } from '@/features/gallery/hooks'
 import { FriendsPreview } from './FriendsPreview'
 import { useDisplayName } from './use-profile'
-import { useAvatar, useGameState, useLocalProfile } from './hooks'
+import { useAvatar, useGameState, useLocalProfile, useNutritionGoal } from './hooks'
 
 const pp = t.profilePage
 
@@ -37,6 +39,7 @@ export function ProfilePage() {
   const game = useGameState()
   const avatar = useAvatar()
   const photos = usePhotos()
+  const goal = useNutritionGoal()
 
   const since = profile?.completedAt ?? user.createdAt
   const totals = game
@@ -134,7 +137,7 @@ export function ProfilePage() {
             label={pp.stats.records}
             value={String(totals.records)}
           />
-          <Link to="/journey" className="contents">
+          <Link to="/olympus" className="contents">
             <Stat
               icon={Mountain}
               tone="success"
@@ -149,6 +152,26 @@ export function ProfilePage() {
       {/* Logros */}
       <h2 className="mt-7 mb-3 px-1 text-sm font-medium text-muted">{t.game.achievementsTitle}</h2>
       <AchievementsGrid />
+
+      {/* Nutrición (antes era una pestaña de la barra) */}
+      <h2 className="mt-7 mb-3 px-1 text-sm font-medium text-muted">{pp.nutrition}</h2>
+      <Link
+        to="/nutrition"
+        className="flex items-center gap-3 rounded-[var(--radius-card)] border border-border bg-card p-4 transition-colors active:bg-card-2"
+      >
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-success/15 text-success">
+          <Apple className="size-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">{pp.myNutrition}</span>
+          <span className="block truncate text-sm text-muted">
+            {goal
+              ? pp.nutritionHint(formatDecimal(goal.kcal, 0), formatDecimal(goal.proteinG, 0))
+              : ''}
+          </span>
+        </span>
+        <ChevronRight className="size-5 shrink-0 text-subtle" />
+      </Link>
 
       {/* Galería: fotos compartidas y de progreso */}
       <div className="mt-7 mb-3 flex items-center justify-between px-1">

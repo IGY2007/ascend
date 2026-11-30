@@ -26,8 +26,6 @@ import { cn } from '@/lib/utils'
 import { locale, t } from '@/i18n'
 import { Tip } from '@/components/ui/tip'
 import { CalendarView } from '@/features/calendar/CalendarView'
-import { JourneyMap } from '@/features/journey/JourneyMap'
-import { CAMPS } from '@/domain/journey'
 import { STATS, statOf, type Stat as MuscleStatId } from '@/domain/gamification'
 import { strengthIndex } from '@/domain/strength-index'
 import type { BodyWeight } from '@/types/models'
@@ -35,7 +33,7 @@ import { exerciseName } from '@/i18n/names'
 
 const p = t.progress
 const ch = t.charts
-const TABS = ['month', 'journey', 'strength', 'weight'] as const
+const TABS = ['month', 'strength', 'weight'] as const
 type Tab = (typeof TABS)[number]
 
 const entryDate = new Intl.DateTimeFormat(locale, {
@@ -79,7 +77,6 @@ export function ProgressPage() {
         </div>
       </div>
       {tab === 'month' && <MonthTab />}
-      {tab === 'journey' && <JourneyTab />}
       {tab === 'strength' && <StrengthTab />}
       {tab === 'weight' && <WeightTab />}
     </>
@@ -104,26 +101,6 @@ function Section({
 }
 
 // ---------------------------------------------------------------- Resumen
-
-function JourneyTab() {
-  const game = useGameState()
-  return (
-    <>
-      {game && (
-        <p className="mb-3 px-1 text-sm text-muted">
-          {t.journey.campOf(game.journey.index + 1, CAMPS.length)} ·{' '}
-          {game.journey.next
-            ? t.journey.next(
-                t.journey.camps[game.journey.next.id]?.name ?? '',
-                game.journey.next.level,
-              )
-            : t.journey.summit}
-        </p>
-      )}
-      <JourneyMap />
-    </>
-  )
-}
 
 function MonthTab() {
   return (

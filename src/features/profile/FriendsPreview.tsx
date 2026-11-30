@@ -96,7 +96,7 @@ export function FriendsPreview({ game, avatar }: { game: GameState; avatar: Avat
                 {r.name}
               </span>
               <span className="flex items-center gap-1 num text-xs text-muted">
-                <Flame className="size-3.5 text-warning" />
+                <Flame className="size-3.5 text-red-500" />
                 {r.streak}
               </span>
               <span className="w-20 text-right num text-sm font-semibold">

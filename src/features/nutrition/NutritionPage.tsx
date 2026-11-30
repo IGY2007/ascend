@@ -77,12 +77,12 @@ export function NutritionPage() {
   if (goal === undefined) {
     return (
       <>
-        <PageHeader title={n.title} subtitle={n.subtitle} />
+        <PageHeader back title={n.title} subtitle={n.subtitle} />
         <Skeleton className="h-64 rounded-[var(--radius-card)]" />
       </>
     )
   }
-  if (goal === null) return <PageHeader title={n.title} subtitle={n.subtitle} />
+  if (goal === null) return <PageHeader back title={n.title} subtitle={n.subtitle} />
 
   const weight = latest?.weightKg ?? profile?.weightKg ?? null
   const perKg = weight ? formatDecimal(goal.proteinG / weight, 1) : null
@@ -97,7 +97,7 @@ export function NutritionPage() {
 
   return (
     <>
-      <PageHeader title={n.title} subtitle={n.subtitle} />
+      <PageHeader back title={n.title} subtitle={n.subtitle} />
 
       {/* Objetivo de hoy */}
       <Card highlight>

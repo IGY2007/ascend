@@ -17,12 +17,12 @@ export function StreakBadge({ streak, className }: { streak: StreakInfo; classNa
       className={cn(
         'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold',
         !on && 'bg-card-2 text-muted',
-        on && 'bg-warning/15 text-warning',
+        on && 'bg-gradient-to-r from-red-500/18 to-orange-400/10 text-fg ring-1 ring-red-500/20',
         className,
       )}
       aria-label={`${st.title}: ${st.days(streak.current)}${resting ? ` · ${st.rest}` : ''}`}
     >
-      <Flame className={cn('size-3.5', on && !resting && 'fill-current')} />
+      <Flame className={cn('size-3.5', on && 'text-red-500', on && !resting && 'fill-current')} />
       <span className="num">{st.short(streak.current)}</span>
       {streak.freezes > 0 && (
         <span

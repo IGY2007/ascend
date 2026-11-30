@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ArrowUp } from 'lucide-react'
 import { Apple, BookOpen, Brain, Crown, Dumbbell, Lock, Moon, type LucideIcon } from 'lucide-react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AvatarFigure } from '@/features/avatar/AvatarFigure'
@@ -34,12 +36,17 @@ export function JourneyMap() {
   const avatar = useAvatar()
   const [open, setOpen] = useState<CampId | null>(null)
   const currentRef = useRef<HTMLDivElement>(null)
-  const ready = !!game && !!avatar
 
-  // Al entrar, el sendero arranca centrado en donde estás
+  const topRef = useRef<HTMLDivElement>(null)
+  // El sendero arranca arriba (con el Olimpo a la vista); los botones flotantes te llevan a tu
+  // campamento o de vuelta a la cima.
+  const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
-    if (ready) currentRef.current?.scrollIntoView({ block: 'center' })
-  }, [ready])
+    const onScroll = () => setScrolled(window.scrollY > 400)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   if (!game || !avatar) return <Skeleton className="h-[70dvh] rounded-[var(--radius-card)]" />
 
@@ -66,7 +73,8 @@ export function JourneyMap() {
 
   return (
     <div
-      className="relative overflow-hidden rounded-[var(--radius-card)] border border-accent/30"
+      ref={topRef}
+      className="relative scroll-mt-4 overflow-hidden rounded-[var(--radius-card)] border border-accent/30"
       style={{
         height,
         // Halo violeta alrededor del sendero y un cielo más intenso arriba, cerca del Olimpo
@@ -197,6 +205,35 @@ export function JourneyMap() {
       })}
 
       <CampSheet campId={open} level={seenLevel} onClose={() => setOpen(null)} />
+
+      {/* Atajos flotantes (en un portal: el contenedor de la pestaña puede tener transform) */}
+      {createPortal(
+        <div className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-30 flex flex-col items-end gap-2 lg:bottom-6">
+          {scrolled && (
+            <button
+              type="button"
+              onClick={() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              aria-label={j.toTop}
+              className="grid size-12 place-items-center rounded-full border border-border bg-card/95 text-fg shadow-lg backdrop-blur"
+            >
+              <ArrowUp className="size-5" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() =>
+              currentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            }
+            className="flex h-12 items-center gap-2 rounded-full border border-gold/50 bg-card/95 pr-4 pl-1 text-sm font-semibold shadow-lg backdrop-blur"
+          >
+            <span className="block size-10 overflow-hidden rounded-full bg-card-2">
+              <AvatarFigure avatar={avatar} variant="head" className="size-full" />
+            </span>
+            {j.toMe}
+          </button>
+        </div>,
+        document.body,
+      )}
     </div>
   )
 }

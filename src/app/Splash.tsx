@@ -31,19 +31,25 @@ export function Splash() {
           transition={{ duration: 0.28, ease: 'easeOut' }}
           className="fixed inset-0 z-[100] bg-bg"
         >
+          {/* Brillo detrás del logo: degradé radial que solo cambia de opacidad (un blur que se
+              agranda es pesado en iPhone y hacía que la animación se trabara) */}
           <motion.div
             aria-hidden
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, ease: EASE }}
-            className="absolute top-1/2 left-1/2 -mt-40 -ml-40 size-80 rounded-full bg-accent/22 blur-[80px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--color-glow) 28%, transparent) 0, transparent 42%)',
+            }}
           />
           <div className="absolute top-1/2 left-1/2 -mt-[36px] -ml-[36px] size-[72px]">
             <motion.div
               initial={{ y: 0 }}
               animate={reduced ? undefined : { y: -22 }}
               transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
-              className="size-full"
+              className="size-full will-change-transform"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -54,9 +60,7 @@ export function Splash() {
                 strokeLinejoin="round"
               >
                 <polyline points={LOGO_PATHS.peak} className="stroke-fg" />
-                <motion.polyline
-                  points={LOGO_PATHS.chevron}
-                  className="stroke-accent"
+                <motion.g
                   initial={{ y: 0 }}
                   animate={reduced ? undefined : { y: [0, 3, -1.2, 0] }}
                   transition={{
@@ -65,7 +69,9 @@ export function Splash() {
                     times: [0, 0.3, 0.7, 1],
                     ease: 'easeInOut',
                   }}
-                />
+                >
+                  <polyline points={LOGO_PATHS.chevron} className="stroke-logo" />
+                </motion.g>
               </svg>
             </motion.div>
             <motion.div

@@ -26,6 +26,10 @@
   --color-gold-fg: #1a1300;
   /* Brillos y halos de fondo (en Olimpo, el violeta) */
   --color-glow: #7c3aed;
+  /* Cardio en el calendario: distinto del color de entrenamiento */
+  --color-cardio: #facc15;
+  /* Chevron del logo (en oscuro, dorado como el ícono de la app) */
+  --color-logo: #facc15;
   --color-danger: #f87171;
   --color-warning: #fbbf24;
 
@@ -107,6 +111,7 @@
   --color-gold-fg: #1a1300;
   --color-danger: #dc2626;
   --color-warning: #b45309;
+  --color-logo: #6d28d9;
 }
 
 /*
@@ -130,6 +135,8 @@
   --color-gold: #e9c46a;
   --color-gold-fg: #1a1405;
   --color-glow: #c9a227;
+  --color-cardio: #e07a5f;
+  --color-logo: #e9c46a;
 }
 :root[data-palette='marmol'][data-theme='light'] {
   --color-bg: #f6f4ef;
@@ -148,6 +155,8 @@
   --color-gold: #e2b93b;
   --color-gold-fg: #1a1405;
   --color-glow: #c9a227;
+  --color-cardio: #c4572f;
+  --color-logo: #c9a227;
 }
 
 @layer base {

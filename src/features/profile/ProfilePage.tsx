@@ -106,7 +106,7 @@ export function ProfilePage() {
         <div className="mt-4 grid grid-cols-2 gap-2.5">
           <Stat
             icon={Flame}
-            tone="warning"
+            tone="flame"
             label={pp.stats.streak}
             value={t.streak.short(game.streak.current)}
           />
@@ -144,9 +144,6 @@ export function ProfilePage() {
             />
           </Link>
         </div>
-      )}
-      {game && game.streak.current === 0 && (
-        <p className="mt-2 px-1 text-xs text-subtle">{t.streak.none}</p>
       )}
 
       {/* Logros */}
@@ -190,7 +187,7 @@ function Stat({
   label: string
   value: string
   hint?: string
-  tone: 'accent' | 'success' | 'warning'
+  tone: 'accent' | 'success' | 'warning' | 'flame'
 }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
@@ -200,6 +197,7 @@ function Stat({
           tone === 'accent' && 'bg-accent/15 text-accent-2',
           tone === 'success' && 'bg-gold/15 text-success',
           tone === 'warning' && 'bg-warning/15 text-warning',
+          tone === 'flame' && 'bg-gradient-to-br from-red-500/18 to-orange-400/10 text-red-500',
         )}
       >
         <Icon className="size-5" />

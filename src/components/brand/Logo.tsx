@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 import { LOGO_PATHS } from './logo-paths'
 
 /**
- * Logo de ASCEND: una "A" formada por un pico, con un chevron ascendente violeta como travesaño.
+ * Logo de ASCEND: una "A" formada por un pico, con un chevron ascendente (dorado; `--color-logo`) como travesaño.
  */
 
 interface LogoProps {
@@ -23,7 +23,7 @@ export function Logo({ className, title = 'ASCEND' }: LogoProps) {
       strokeLinejoin="round"
     >
       <polyline points={LOGO_PATHS.peak} className="stroke-fg" />
-      <polyline points={LOGO_PATHS.chevron} className="stroke-accent" />
+      <polyline points={LOGO_PATHS.chevron} className="stroke-logo" />
     </svg>
   )
 }

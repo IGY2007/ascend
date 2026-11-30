@@ -2,8 +2,6 @@ import { useCallback, useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import {
-  ArrowDown,
-  ArrowUp,
   ChevronLeft,
   ChevronRight,
   CloudCheck,
@@ -17,21 +15,20 @@ import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Sheet } from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
-import { ExerciseThumbnail } from '@/features/exercises/ExerciseThumbnail'
 import { ExercisePicker } from '@/features/exercises/ExercisePicker'
 import { useSessionView } from '@/features/profile/hooks'
 import { workoutService } from '@/services/workout'
 import { formatDuration } from '@/domain/workout'
-import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 import { RestTimer, type RestState } from './RestTimer'
 import { Confetti } from '@/components/ui/confetti'
 import { formatDecimal } from '@/domain/numbers'
 import { ExerciseBlock } from './ExerciseBlock'
+import { ExerciseOrderList } from './ExerciseOrderList'
 import { WarmupSheet } from './WarmupSheet'
 import { warmupFor } from '@/domain/warmup'
 import { useWakeLock } from './use-wake-lock'
-import { exerciseName, routineText } from '@/i18n/names'
+import { routineText } from '@/i18n/names'
 
 const wk = t.workout
 /** Descanso recomendado entre series: 2 a 2:30 min. El temporizador cuenta 2:30 (ajustable con ±15). */
@@ -276,65 +273,19 @@ export function ActiveWorkoutPage() {
         title={wk.list}
         description={wk.reorderHint}
       >
-        <ol className="space-y-2 pt-1">
-          {exercises.map((e, i) => {
-            const done = e.sets.filter((s) => s.isCompleted).length
-            const move = async (dir: -1 | 1) => {
-              await workoutService.moveExercise(e.id, dir)
-              // El que estás haciendo sigue siendo el mismo aunque cambie de lugar
-              if (i === safeIndex) setIndex(i + dir)
-              else if (i + dir === safeIndex) setIndex(i)
-            }
-            return (
-              <li key={e.id} className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIndex(i)
-                    setListOpen(false)
-                  }}
-                  className={cn(
-                    'flex min-w-0 flex-1 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left',
-                    i === safeIndex ? 'border-accent/50 bg-accent/10' : 'border-border bg-card',
-                  )}
-                >
-                  {e.exercise && <ExerciseThumbnail exercise={e.exercise} className="size-10" />}
-                  <span className="min-w-0 flex-1 truncate font-medium">
-                    {exerciseName(e.exercise, e.exerciseNameSnapshot)}
-                  </span>
-                  <span
-                    className={cn(
-                      'num text-sm',
-                      done === e.sets.length && done > 0 ? 'text-success' : 'text-muted',
-                    )}
-                  >
-                    {done}/{e.sets.length}
-                  </span>
-                </button>
-                <div className="flex shrink-0">
-                  <button
-                    type="button"
-                    disabled={i === 0}
-                    onClick={() => void move(-1)}
-                    aria-label={wk.moveUp}
-                    className="grid size-11 place-items-center rounded-xl text-muted active:bg-card-2 disabled:opacity-25"
-                  >
-                    <ArrowUp className="size-5" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={i === exercises.length - 1}
-                    onClick={() => void move(1)}
-                    aria-label={wk.moveDown}
-                    className="grid size-11 place-items-center rounded-xl text-muted active:bg-card-2 disabled:opacity-25"
-                  >
-                    <ArrowDown className="size-5" />
-                  </button>
-                </div>
-              </li>
-            )
-          })}
-        </ol>
+        <ExerciseOrderList
+          exercises={exercises}
+          currentId={current?.id ?? null}
+          onPick={(i) => {
+            setIndex(i)
+            setListOpen(false)
+          }}
+          onReorder={(ids) => {
+            void workoutService.setOrder(view.id, ids)
+            // Seguís en el mismo ejercicio aunque haya cambiado de lugar
+            if (current) setIndex(Math.max(0, ids.indexOf(current.id)))
+          }}
+        />
         <Button
           variant="secondary"
           block

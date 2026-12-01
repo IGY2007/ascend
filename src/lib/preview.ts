@@ -1,7 +1,7 @@
 /**
  * Modo de pruebas (solo mientras se construye la app): desbloquea todos los niveles del Olimpo
  * y toda la ropa del personaje para poder verlos. ANTES DEL LANZAMIENTO: quitar este archivo,
- * su interruptor en Ajustes y sus usos (useAvatarProgress y JourneyMap).
+ * su interruptor en Ajustes y sus usos (useAvatarProgress, ArenaCard, ArenaList y ArenaPage).
  */
 const KEY = 'ascend-unlock-all'
 

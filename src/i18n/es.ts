@@ -314,6 +314,11 @@ export const es: Messages = {
     toNext: (n: number, name: string) =>
       `Te ${n === 1 ? 'falta 1 nivel' : `faltan ${n} niveles`} para ${name}`,
     summit: 'Llegaste a la arena final. Ahora, el nivel 100.',
+    hidden: 'Arena oculta',
+    done: 'Completada',
+    here: 'Estás acá',
+    unlocksAt: (n: number) => `Nivel ${n}`,
+    levelsTitle: 'Los niveles de la arena',
     nextReward: 'Próximo premio',
     soon: 'Próximamente',
     arenas: {
@@ -824,6 +829,7 @@ export const es: Messages = {
     monthBody: (month: string) => `Tu físico de ${month}`,
     resetHint: 'Se reinicia el 1° de cada mes: cada mes arrancás de nuevo.',
     preview: { month: 'Este mes', max: 'A tope' },
+    sections: { body: 'Cuerpo', hair: 'Pelo', face: 'Cara', clothes: 'Ropa', extras: 'Accesorios' },
     random: 'Al azar',
     save: 'Guardar personaje',
     saved: 'Personaje guardado.',
@@ -953,8 +959,6 @@ export const es: Messages = {
     },
   },
   journey: {
-    toTop: 'Volver arriba',
-    toMe: 'Mi campamento',
     title: 'El viaje',
     subtitle: 'Tu camino al Olimpo',
     campOf: (n: number, total: number) => `Campamento ${n} de ${total}`,

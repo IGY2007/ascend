@@ -95,9 +95,9 @@ export function CalendarView() {
                 >
                   {fromDateKey(date).getDate()}
                 </span>
-                <span className="flex h-2.5 items-center gap-1" aria-hidden>
+                <span className="flex h-3 items-center gap-1" aria-hidden>
                   {cardio && <span className="size-2 rounded-full bg-cardio" />}
-                  {rested && <Moon className="size-2.5 fill-current text-gold" />}
+                  {rested && <Moon className="size-3 fill-current text-gold" />}
                 </span>
               </>
             )

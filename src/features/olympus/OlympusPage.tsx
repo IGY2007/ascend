@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { PageHeader } from '@/components/ui/page-header'
-import { JourneyMap } from '@/features/journey/JourneyMap'
 import { useGameState } from '@/features/profile/hooks'
 import { ARENAS, arenaIndex } from '@/domain/arenas'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 import { ArenaCard } from './ArenaCard'
+import { ArenaList } from './ArenaList'
 import { LeaguePreview } from './LeaguePreview'
 
 const o = t.olympus
@@ -58,7 +58,7 @@ export function OlympusPage() {
         <>
           <ArenaCard />
           <div className="mt-4">
-            <JourneyMap />
+            <ArenaList />
           </div>
         </>
       ) : (

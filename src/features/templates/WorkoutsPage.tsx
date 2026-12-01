@@ -18,24 +18,13 @@ import { useStartWorkout } from '@/features/workout/use-start-workout'
 import { CatchUpCard } from '@/features/workout/CatchUpCard'
 import { CardioSheet } from '@/features/activity/CardioSheet'
 import { daysBetween, startOfWeek, toDateKey } from '@/domain/dates'
-import type { TemplateWithExercises } from '@/services/local-data'
-import type { MuscleGroup } from '@/types/models'
 import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 import { AddSheet } from './AddSheet'
+import { musclesOf } from './muscles'
 import { routineText } from '@/i18n/names'
 
 const w = t.workouts
-
-/** Los grupos musculares principales de la rutina, en orden de aparición. */
-function musclesOf(tpl: TemplateWithExercises, max = 3): MuscleGroup[] {
-  const out: MuscleGroup[] = []
-  for (const it of tpl.items) {
-    const m = it.exercise?.primaryMuscle
-    if (m && m !== 'other' && !out.includes(m)) out.push(m)
-  }
-  return out.slice(0, max)
-}
 
 export function WorkoutsPage() {
   const templates = useTemplates()

@@ -39,19 +39,19 @@ export function HeroCard({ trainedToday }: { trainedToday: boolean }) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="w-[48%] shrink-0 pt-3 pl-1"
+          className="w-[54%] shrink-0 pt-3"
         >
           <AvatarFigure
             avatar={avatar}
             body={game.monthBody}
             jerseyNumber={level.level}
             heightCm={profile?.heightCm}
-            className="mx-auto h-72 w-auto max-w-full"
+            className="mx-auto h-[clamp(18rem,calc(100dvh-31rem),26rem)] w-auto max-w-full"
             title={t.avatar.title}
           />
         </motion.div>
 
-        <div className="flex min-w-0 flex-1 flex-col self-stretch py-4 pr-4">
+        <div className="flex min-w-0 flex-1 flex-col self-stretch py-4 pr-3">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -81,7 +81,7 @@ export function HeroCard({ trainedToday }: { trainedToday: boolean }) {
             </p>
             <div className="-mt-1 flex justify-end">
               <Guide
-                size={104}
+                size={128}
                 pose={trainedToday ? 'cheer' : 'flex'}
                 mood={trainedToday ? 'proud' : 'wink'}
                 bounce

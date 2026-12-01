@@ -24,6 +24,7 @@ import { NutritionPage } from '@/features/nutrition/NutritionPage'
 import { AvatarEditorPage } from '@/features/avatar/AvatarEditorPage'
 import { PhysiquePage } from '@/features/game/PhysiquePage'
 import { OlympusPage } from '@/features/olympus/OlympusPage'
+import { ArenaPage } from '@/features/olympus/ArenaPage'
 import { SettingsPage } from '@/features/profile/SettingsPage'
 import { EditDataPage } from '@/features/profile/EditDataPage'
 
@@ -66,6 +67,7 @@ export const router = createHashRouter([
                   { path: '/avatar', element: <AvatarEditorPage /> },
                   { path: '/physique', element: <PhysiquePage /> },
                   { path: '/olympus', element: <OlympusPage /> },
+                  { path: '/olympus/arena/:id', element: <ArenaPage /> },
                   { path: '/journey', element: <Navigate to="/olympus" replace /> },
                   { path: '/settings', element: <SettingsPage /> },
                   { path: '/settings/data', element: <EditDataPage /> },

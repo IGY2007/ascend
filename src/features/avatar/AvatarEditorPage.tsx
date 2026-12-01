@@ -5,7 +5,6 @@ import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Tip } from '@/components/ui/tip'
 import {
   useAvatar,
   useAvatarProgress,
@@ -54,38 +53,39 @@ export function AvatarEditorPage() {
         <h1 className="text-[1.6rem] leading-tight font-bold tracking-tight">{av.editorTitle}</h1>
       </header>
 
-      <Card highlight className="relative pt-4 pb-3">
-        <div className="mx-auto flex w-max gap-1 rounded-full bg-bg-2/80 p-1" role="radiogroup">
-          {(['month', 'max'] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              role="radio"
-              aria-checked={preview === k}
-              onClick={() => setPreview(k)}
-              className={cn(
-                'h-9 rounded-full px-4 text-sm font-semibold transition-colors',
-                preview === k ? 'bg-accent text-accent-fg' : 'text-muted',
-              )}
-            >
-              {av.preview[k]}
-            </button>
-          ))}
-        </div>
-        <AvatarFigure
-          heightCm={heightCm}
-          avatar={value}
-          body={preview === 'max' ? FULL_BODY : game?.monthBody}
-          jerseyNumber={progress.level}
-          className="mx-auto mt-2 h-72 w-auto"
-        />
-      </Card>
-
-      <Tip className="mt-4">{t.mascot.avatarIntro}</Tip>
-
-      <div className="mt-6">
-        <AvatarEditor value={value} onChange={setDraft} progress={progress} />
-      </div>
+      <AvatarEditor
+        value={value}
+        onChange={setDraft}
+        progress={progress}
+        preview={
+          <Card highlight className="relative pt-3 pb-2">
+            <div className="mx-auto flex w-max gap-1 rounded-full bg-bg-2/80 p-1" role="radiogroup">
+              {(['month', 'max'] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="radio"
+                  aria-checked={preview === k}
+                  onClick={() => setPreview(k)}
+                  className={cn(
+                    'h-9 rounded-full px-4 text-sm font-semibold transition-colors',
+                    preview === k ? 'bg-accent text-accent-fg' : 'text-muted',
+                  )}
+                >
+                  {av.preview[k]}
+                </button>
+              ))}
+            </div>
+            <AvatarFigure
+              heightCm={heightCm}
+              avatar={value}
+              body={preview === 'max' ? FULL_BODY : game?.monthBody}
+              jerseyNumber={progress.level}
+              className="mx-auto mt-1 h-[clamp(11rem,30dvh,15rem)] w-auto"
+            />
+          </Card>
+        }
+      />
 
       <Button size="lg" block className="mt-8" onClick={() => void save()}>
         {av.save}

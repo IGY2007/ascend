@@ -177,7 +177,7 @@ function StrengthTab() {
           <p
             className={cn(
               'num text-lg font-bold',
-              now > 100.5 ? 'text-success' : now < 99.5 ? 'text-danger' : 'text-muted',
+              now > 100.5 ? 'text-fg' : now < 99.5 ? 'text-danger' : 'text-muted',
             )}
           >
             {formatSigned(now - 100, 1)}%
@@ -209,7 +209,7 @@ function StrengthTab() {
                   <span
                     className={cn(
                       'num text-sm font-semibold',
-                      v > 100.5 ? 'text-success' : 'text-muted',
+                      v > 100.5 ? 'font-bold text-fg' : 'text-muted',
                     )}
                   >
                     {formatSigned(v - 100, 1)}%

@@ -3,9 +3,9 @@ import { t } from '@/i18n'
 import type { MacroTargets } from '@/types/models'
 
 const MACROS = [
-  { key: 'proteinG', label: t.macros.protein, kcalPerG: 4, color: 'bg-accent-2' },
-  { key: 'carbsG', label: t.macros.carbsTile, kcalPerG: 4, color: 'bg-gold' },
-  { key: 'fatG', label: t.macros.fat, kcalPerG: 9, color: 'bg-warning' },
+  { key: 'proteinG', label: t.macros.protein, kcalPerG: 4, color: 'bg-green-500' },
+  { key: 'carbsG', label: t.macros.carbsTile, kcalPerG: 4, color: 'bg-yellow-400' },
+  { key: 'fatG', label: t.macros.fat, kcalPerG: 9, color: 'bg-red-500' },
 ] as const
 
 /** Los tres macros con el porcentaje de calorías que aporta cada uno. */

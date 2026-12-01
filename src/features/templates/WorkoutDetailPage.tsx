@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import { ChevronLeft, Clock, Copy, Pencil, Play, Plus, Trash2, Repeat2 } from 'lucide-react'
 import { formatDecimal } from '@/domain/numbers'
 import { Badge } from '@/components/ui/badge'
+import { musclesOf } from './muscles'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
@@ -62,10 +63,7 @@ export function WorkoutDetailPage() {
       ) : (
         <>
           <header className="mb-5">
-            <div className="flex flex-wrap items-center gap-2">
-              {tpl.id === nextId && <Badge tone="accent">{w.nextUp}</Badge>}
-              {tpl.source === 'generated' && <Badge>{w.generated}</Badge>}
-            </div>
+            {tpl.id === nextId && <Badge tone="accent">{w.nextUp}</Badge>}
             {name === null ? (
               <button
                 type="button"
@@ -99,7 +97,17 @@ export function WorkoutDetailPage() {
                 </Button>
               </form>
             )}
-            {tpl.description && <p className="mt-1 text-muted">{routineText(tpl.description)}</p>}
+            {/* Los grupos musculares que trabaja */}
+            {musclesOf(tpl, 6).length > 0 && (
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {musclesOf(tpl, 6).map((m) => (
+                  <Badge key={m}>{t.labels.muscle[m]}</Badge>
+                ))}
+              </div>
+            )}
+            {tpl.description && tpl.source !== 'generated' && (
+              <p className="mt-2 text-muted">{routineText(tpl.description)}</p>
+            )}
           </header>
 
           <Button

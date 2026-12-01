@@ -17,6 +17,17 @@ const FALLBACK: Record<GuidePose, MascotPose> = {
   statue: 'idle',
 }
 
+/** Movimiento suave según el momento (mientras haya una sola ilustración por guía). */
+const MOTION: Partial<Record<GuidePose, { y?: number[]; rotate?: number[]; scale?: number[] }>> = {
+  idle: { y: [0, -4, 0] },
+  cheer: { y: [0, -14, 0], scale: [1, 1.04, 1] },
+  flex: { scale: [1, 1.05, 1] },
+  wave: { rotate: [0, -4, 4, 0] },
+  think: { rotate: [0, -3, 0] },
+  point: { rotate: [0, 3, 0] },
+  lift: { y: [0, -6, 0] },
+}
+
 /** Tu guía (Zeus o Atenea) en la pose pedida. Sin ilustración todavía, aparece Volt. */
 export function Guide({
   pose = 'idle',
@@ -47,8 +58,8 @@ export function Guide({
       draggable={false}
       className={cn('shrink-0 object-contain select-none', className)}
       style={{ width: size, height: size }}
-      animate={bounce && !reduced ? { y: [0, -4, 0] } : undefined}
-      transition={bounce ? { duration: 2.4, repeat: Infinity, ease: 'easeInOut' } : undefined}
+      animate={reduced ? undefined : (MOTION[pose] ?? (bounce ? MOTION.idle : undefined))}
+      transition={{ duration: pose === 'cheer' ? 0.9 : 2.4, repeat: Infinity, ease: 'easeInOut' }}
     />
   )
 }

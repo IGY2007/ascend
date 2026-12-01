@@ -284,7 +284,7 @@ export function OnboardingPage() {
   ].includes(step)
 
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden pt-safe">
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip pt-safe">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-48 left-1/2 size-[30rem] -translate-x-1/2 rounded-full bg-accent/12 blur-[110px]"
@@ -339,21 +339,20 @@ export function OnboardingPage() {
 
             {step === 'avatar' && (
               <Question pose={POSE[step]?.[0]} mood={POSE[step]?.[1]} title={o.avatarQ}>
-                <div className="-mt-3 rounded-[var(--radius-card)] border border-border bg-card py-2">
-                  <AvatarFigure
-                    avatar={avatar}
-                    heightCm={draft.heightCm}
-                    className="mx-auto h-56 w-auto"
-                  />
-                </div>
-                <Tip bare className="mt-4">
-                  {t.mascot.avatarIntro}
-                </Tip>
-                <div className="mt-6">
+                <div className="-mt-3">
                   <AvatarEditor
                     value={avatar}
                     onChange={(v) => set('avatar', v)}
                     progress={avatarProgress}
+                    preview={
+                      <div className="rounded-[var(--radius-card)] border border-border bg-card py-2">
+                        <AvatarFigure
+                          avatar={avatar}
+                          heightCm={draft.heightCm}
+                          className="mx-auto h-[clamp(10rem,28dvh,14rem)] w-auto"
+                        />
+                      </div>
+                    }
                   />
                 </div>
               </Question>

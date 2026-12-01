@@ -17,15 +17,19 @@ export const GUIDE_INTRO_KEY = 'ascend-guide-intro'
  * (Lista explícita: así la app no pide archivos que no existen.)
  */
 export const GUIDE_ART: Record<GuideId, readonly GuidePose[]> = {
-  zeus: [],
-  atenea: [],
+  zeus: ['idle'],
+  atenea: ['idle'],
 }
 
 export const guideOf = (sex: Sex | null | undefined): GuideId =>
   sex === 'female' ? 'atenea' : 'zeus'
 
-export const guideArt = (id: GuideId, pose: GuidePose): string | null =>
-  GUIDE_ART[id].includes(pose) ? `${import.meta.env.BASE_URL}guides/${id}/${pose}.webp` : null
+/** Imagen de la pose; si esa pose todavía no está ilustrada, la de parado (idle). */
+export function guideArt(id: GuideId, pose: GuidePose): string | null {
+  const have = GUIDE_ART[id]
+  const use = have.includes(pose) ? pose : have.includes('idle') ? 'idle' : null
+  return use ? `${import.meta.env.BASE_URL}guides/${id}/${use}.webp` : null
+}
 
 export const GUIDE_NAMES: Record<GuideId, string> = { zeus: 'Zeus', atenea: 'Atenea' }
 

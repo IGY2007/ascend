@@ -1,3 +1,4 @@
+import { useState, type ReactNode } from 'react'
 import { Dices, Lock } from 'lucide-react'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
@@ -40,16 +41,26 @@ function lockText(u: Unlock): string {
   }
 }
 
-/** Opciones del personaje. Lo bloqueado muestra candado (o PRO) y explica cómo se gana. */
+const SECTIONS = ['body', 'hair', 'face', 'clothes', 'extras'] as const
+type Section = (typeof SECTIONS)[number]
+
+/**
+ * Editor del personaje: el personaje queda fijo arriba (`preview`) con las pestañas de qué
+ * editar, y abajo solo las opciones de esa parte. Así ves cada cambio sin subir y bajar.
+ * Lo bloqueado muestra candado (o PRO) y explica cómo se gana.
+ */
 export function AvatarEditor({
   value,
   onChange,
   progress,
+  preview,
 }: {
   value: AvatarConfig
   onChange: (next: AvatarConfig) => void
   progress: Progress
+  preview: ReactNode
 }) {
+  const [section, setSection] = useState<Section>('body')
   const set = <K extends keyof AvatarConfig>(key: K, v: AvatarConfig[K]) => {
     const u = unlockOf(key, v as string | number)
     if (!isUnlocked(u, progress)) {
@@ -91,29 +102,90 @@ export function AvatarEditor({
   )
 
   return (
-    <div className="space-y-5">
-      <Button variant="secondary" size="sm" onClick={() => onChange(randomAvatar(progress))}>
-        <Dices />
-        {av.random}
-      </Button>
-      {chips('body', av.body, BODIES, av.bodies)}
-      {swatch('skin', av.skin, SKINS)}
-      {chips('hair', av.hair, HAIR_STYLES, av.hairStyles)}
-      {value.hair !== 'bald' && swatch('hairColor', av.hairColor, HAIR_COLORS)}
-      {chips('eyes', av.eyes, EYES, av.eyeStyles)}
-      {value.body === 'male' && chips('facial', av.facial, FACIAL, av.facials)}
-      {chips('outfit', av.outfit, OUTFITS_BY_BODY[value.body] ?? OUTFITS_BY_BODY.male, av.outfits)}
-      {(value.outfit !== 'shirtless' || value.headwear === 'cap' || value.headwear === 'beanie') &&
-        swatch('shirtColor', av.color, SHIRT_COLORS)}
-      {swatch('shortsColor', av.shorts, SHORTS_COLORS)}
-      {swatch('shoesColor', av.shoes, SHOES_COLORS)}
-      {chips('headwear', av.headwear, HEADWEAR, av.headwears)}
-      {chips('eyewear', av.eyewear, EYEWEAR, av.eyewears)}
-      {chips('extra', av.extra, EXTRAS, av.extras)}
-      <p className="flex gap-2 text-xs leading-relaxed text-subtle">
-        <Lock className="mt-0.5 size-3.5 shrink-0" />
-        {av.lockedLegend}
-      </p>
+    <div>
+      {/* Personaje + pestañas: quedan fijos mientras elegís */}
+      <div className="sticky top-[env(safe-area-inset-top)] z-20 -mx-5 bg-bg/95 px-5 pt-2 pb-3 backdrop-blur-md">
+        {preview}
+        <div
+          className="-mx-5 mt-3 flex [scrollbar-width:none] gap-2 overflow-x-auto px-5"
+          role="tablist"
+        >
+          {SECTIONS.map((k) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={section === k}
+              onClick={() => setSection(k)}
+              className={cn(
+                'h-10 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors',
+                section === k ? 'bg-accent text-accent-fg' : 'bg-card text-muted',
+              )}
+            >
+              {av.sections[k]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-4 min-h-[45dvh] space-y-5">
+        {section === 'body' && (
+          <>
+            {chips('body', av.body, BODIES, av.bodies)}
+            {swatch('skin', av.skin, SKINS)}
+          </>
+        )}
+        {section === 'hair' && (
+          <>
+            {chips('hair', av.hair, HAIR_STYLES, av.hairStyles)}
+            {value.hair !== 'bald' && swatch('hairColor', av.hairColor, HAIR_COLORS)}
+          </>
+        )}
+        {section === 'face' && (
+          <>
+            {chips('eyes', av.eyes, EYES, av.eyeStyles)}
+            {value.body === 'male' && chips('facial', av.facial, FACIAL, av.facials)}
+          </>
+        )}
+        {section === 'clothes' && (
+          <>
+            {chips(
+              'outfit',
+              av.outfit,
+              OUTFITS_BY_BODY[value.body] ?? OUTFITS_BY_BODY.male,
+              av.outfits,
+            )}
+            {(value.outfit !== 'shirtless' ||
+              value.headwear === 'cap' ||
+              value.headwear === 'beanie') &&
+              swatch('shirtColor', av.color, SHIRT_COLORS)}
+            {swatch('shortsColor', av.shorts, SHORTS_COLORS)}
+            {swatch('shoesColor', av.shoes, SHOES_COLORS)}
+          </>
+        )}
+        {section === 'extras' && (
+          <>
+            {chips('headwear', av.headwear, HEADWEAR, av.headwears)}
+            {chips('eyewear', av.eyewear, EYEWEAR, av.eyewears)}
+            {chips('extra', av.extra, EXTRAS, av.extras)}
+          </>
+        )}
+        <div className="flex items-center justify-between gap-3 pt-1">
+          <p className="flex gap-2 text-xs leading-relaxed text-subtle">
+            <Lock className="mt-0.5 size-3.5 shrink-0" />
+            {av.lockedLegend}
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="shrink-0"
+            onClick={() => onChange(randomAvatar(progress))}
+          >
+            <Dices />
+            {av.random}
+          </Button>
+        </div>
+      </div>
     </div>
   )
 }

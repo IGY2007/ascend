@@ -71,6 +71,7 @@ describe('app en modo local', () => {
 
     // Personaje: elige un pelo y sigue
     await heading(o.avatarQ)
+    fireEvent.click(screen.getByRole('tab', { name: t.avatar.sections.hair }))
     await radio(t.avatar.hairStyles.curly)
     click(o.next)
 
@@ -154,6 +155,7 @@ describe('rehacer el cuestionario con un perfil viejo', () => {
     await screen.findByRole('heading', { name: o.bodyQ })
     fireEvent.click(screen.getByRole('button', { name: o.next }))
     expect(await screen.findByRole('heading', { name: o.avatarQ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: t.avatar.sections.clothes }))
     expect(screen.getByRole('radio', { name: t.avatar.outfits.tank })).toBeInTheDocument()
     expect(screen.queryByText(t.error.title)).not.toBeInTheDocument()
   }, 15000)

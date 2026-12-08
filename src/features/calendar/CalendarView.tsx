@@ -85,22 +85,39 @@ export function CalendarView() {
             const label = c.openDay(formatLongDate(fromDateKey(date)))
             const body = (
               <>
-                {/* Arriba del número: luna llena si entrenaste, media luna si descansaste */}
-                <span className="flex h-3.5 items-center justify-center" aria-hidden>
+                {/* El número va encima de la luna: llena si entrenaste, media luna si descansaste */}
+                <span className="relative grid size-9 place-items-center">
                   {trained && inMonth && (
-                    <span className="size-3 rounded-full bg-gold shadow-[0_0_6px_rgb(250_204_21/0.7)]" />
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 rounded-full bg-gold shadow-[0_0_10px_rgb(250_204_21/0.55)]"
+                    />
                   )}
-                  {rested && <Moon className="size-3.5 fill-current text-gold" />}
-                </span>
-                <span
-                  className={cn(
-                    'grid size-8 place-items-center rounded-full num text-sm font-semibold transition-colors',
-                    trained && 'bg-accent text-accent-fg',
-                    !trained && isToday && 'text-fg ring-1 ring-accent-2',
-                    !trained && !isToday && (inMonth ? 'text-fg/85' : 'text-subtle/60'),
+                  {rested && (
+                    <Moon
+                      aria-hidden
+                      className="absolute inset-0 size-9 fill-current text-gold/45"
+                      strokeWidth={1.2}
+                    />
                   )}
-                >
-                  {fromDateKey(date).getDate()}
+                  <span
+                    className={cn(
+                      'relative num text-sm font-semibold',
+                      trained && inMonth && 'text-gold-fg',
+                      !(trained && inMonth) && isToday && 'text-fg',
+                      !(trained && inMonth) &&
+                        !isToday &&
+                        (inMonth ? 'text-fg/85' : 'text-subtle/60'),
+                    )}
+                  >
+                    {fromDateKey(date).getDate()}
+                  </span>
+                  {isToday && !trained && (
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 rounded-full ring-1 ring-accent-2"
+                    />
+                  )}
                 </span>
                 <span className="flex h-2 items-center" aria-hidden>
                   {cardio && <span className="size-2 rounded-full bg-cardio" />}

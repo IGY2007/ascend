@@ -33,11 +33,8 @@ const SHAPES = [
 ]
 const BG = [14, 11, 22]
 
-/**
- * Ícono de la app (el que se ve en el iPhone): dorado, con el pico oscuro y el chevron violeta.
- * Las pantallas de arranque siguen oscuras (igual que el primer cuadro del splash animado).
- */
-const ICON = { bg: [250, 204, 21], glow: [255, 236, 150], peak: [26, 19, 0], chevron: [124, 58, 237] }
+/** Ícono de la app (el que se ve en el iPhone): fondo oscuro, pico blanco y chevron amarillo. */
+const ICON = { bg: BG, glow: [124, 58, 237], peak: SHAPES[0].color, chevron: [250, 204, 21] }
 const SPLASH = { bg: BG, glow: [124, 58, 237], peak: SHAPES[0].color, chevron: SHAPES[1].color }
 
 // ---- PNG ----
@@ -172,7 +169,7 @@ const svgPaths = SHAPES.map(
 ).join('')
 write(
   'favicon.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FACC15"/><g fill="none" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round">${svgPaths}</g></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0E0B16"/><g fill="none" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round">${svgPaths}</g></svg>\n`,
 )
 
 // ---- Pantallas de inicio de iOS (apple-touch-startup-image) ----

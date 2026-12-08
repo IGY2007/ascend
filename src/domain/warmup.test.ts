@@ -3,9 +3,11 @@ import {
   totalSeconds,
   WARMUP_KINDS,
   WARMUP_MINUTES,
+  WARMUP_GEAR,
   WARMUPS,
   warmupFor,
   warmupProgress,
+  warmupWith,
 } from './warmup'
 
 describe('calentamiento', () => {
@@ -19,6 +21,22 @@ describe('calentamiento', () => {
   it('cada calentamiento dura exactamente los minutos elegidos', () => {
     for (const k of WARMUP_KINDS)
       for (const m of WARMUP_MINUTES) expect(totalSeconds(WARMUPS[k][m])).toBe(m * 60)
+  })
+
+  it('se adapta al material sin cambiar la duración', () => {
+    for (const k of WARMUP_KINDS)
+      for (const m of WARMUP_MINUTES)
+        for (const g of WARMUP_GEAR) {
+          const steps = warmupWith(WARMUPS[k][m], g)
+          expect(totalSeconds(steps)).toBe(m * 60)
+          if (g === 'none') {
+            const moves = steps.map((s) => s.move)
+            expect(moves).not.toContain('pullApart')
+            expect(moves).not.toContain('cardio')
+            expect(moves).not.toContain('deadHang')
+          }
+        }
+    expect(warmupWith(WARMUPS.upper[5], 'machines').map((s) => s.move)).toContain('facePull')
   })
 
   it('sabe en qué paso vas', () => {

@@ -7,6 +7,7 @@ import { AvatarFigure } from '@/features/avatar/AvatarFigure'
 import { Guide } from '@/features/guide/Guide'
 import { bodyComment } from '@/features/avatar/body-comment'
 import { useAvatar, useGameState, useLocalProfile } from '@/features/profile/hooks'
+import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 
 const g = t.game
@@ -15,7 +16,13 @@ const g = t.game
  * Lo primero que ves al abrir la app: tu personaje con el físico del mes, tu nivel y Volt
  * comentando cómo venís. Tocar lleva a la ficha completa.
  */
-export function HeroCard({ trainedToday }: { trainedToday: boolean }) {
+export function HeroCard({
+  trainedToday,
+  className,
+}: {
+  trainedToday: boolean
+  className?: string
+}) {
   const game = useGameState()
   const avatar = useAvatar()
   const profile = useLocalProfile()
@@ -25,7 +32,10 @@ export function HeroCard({ trainedToday }: { trainedToday: boolean }) {
   return (
     <Link
       to="/physique"
-      className="relative block overflow-hidden rounded-[var(--radius-card)] border border-accent/40 shadow-[0_12px_40px_-16px_color-mix(in_oklab,var(--color-glow)_50%,transparent)] transition-transform active:scale-[0.99]"
+      className={cn(
+        'relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-accent/40 shadow-[0_12px_40px_-16px_color-mix(in_oklab,var(--color-glow)_50%,transparent)] transition-transform active:scale-[0.99]',
+        className,
+      )}
       aria-label={`${t.avatar.title} · ${g.level(level.level)}`}
       style={{
         background:
@@ -34,24 +44,24 @@ export function HeroCard({ trainedToday }: { trainedToday: boolean }) {
     >
       {/* Piso */}
       <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-accent/10 to-transparent" />
-      <div className="relative flex items-end">
+      <div className="relative flex min-h-0 flex-1 items-end">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="w-[54%] shrink-0 pt-3"
+          className="flex h-full w-[54%] shrink-0 items-end justify-center pt-3"
         >
           <AvatarFigure
             avatar={avatar}
             body={game.monthBody}
             jerseyNumber={level.level}
             heightCm={profile?.heightCm}
-            className="mx-auto h-[clamp(18rem,calc(100dvh-31rem),26rem)] w-auto max-w-full"
+            className="h-full max-h-[28rem] w-auto max-w-full"
             title={t.avatar.title}
           />
         </motion.div>
 
-        <div className="flex min-w-0 flex-1 flex-col self-stretch py-4 pr-3">
+        <div className="flex min-w-0 flex-1 flex-col self-stretch py-4 pr-3 [&>*]:shrink-0">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">

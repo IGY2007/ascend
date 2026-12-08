@@ -30,6 +30,14 @@ export type WarmupMove =
   | 'glutesBridge'
   | 'calfRaise'
   | 'ankle'
+  | 'jogInPlace'
+  | 'wallSlide'
+  | 'scapPushup'
+  | 'ytw'
+  | 'superman'
+  | 'facePull'
+  | 'cableRotation'
+  | 'cableRow'
 
 export interface WarmupStep {
   move: WarmupMove
@@ -145,3 +153,46 @@ export function warmupProgress(steps: WarmupStep[], elapsed: number): WarmupProg
 }
 
 export const totalSeconds = (steps: WarmupStep[]) => steps.reduce((n, s) => n + s.seconds, 0)
+
+// ---------------------------------------------------------------- material
+
+/** Con qué calentás: solo el cuerpo, una banda elástica o las máquinas del gimnasio. */
+export type WarmupGear = 'none' | 'band' | 'machines'
+export const WARMUP_GEAR: WarmupGear[] = ['none', 'band', 'machines']
+
+/** Reemplazos según el material (lo que no está en la lista queda igual). */
+const SWAPS: Record<WarmupGear, Partial<Record<WarmupMove, WarmupMove>>> = {
+  none: {
+    cardio: 'jogInPlace',
+    bike: 'jogInPlace',
+    passThrough: 'wallSlide',
+    pullApart: 'scapPushup',
+    externalRotation: 'ytw',
+    bandRow: 'superman',
+    deadHang: 'wallSlide',
+  },
+  band: {
+    cardio: 'jogInPlace',
+    bike: 'jogInPlace',
+    deadHang: 'scapPushup',
+  },
+  machines: {
+    passThrough: 'armCircles',
+    pullApart: 'facePull',
+    externalRotation: 'cableRotation',
+    bandRow: 'cableRow',
+  },
+}
+
+/** El calentamiento adaptado al material elegido (mismos tiempos, ejercicios posibles). */
+export function warmupWith(steps: WarmupStep[], gear: WarmupGear): WarmupStep[] {
+  const out: WarmupStep[] = []
+  for (const s of steps) {
+    const move = SWAPS[gear][s.move] ?? s.move
+    // Si el reemplazo repite el paso anterior, se suman los segundos
+    const prev = out.at(-1)
+    if (prev && prev.move === move) prev.seconds += s.seconds
+    else out.push({ move, seconds: s.seconds })
+  }
+  return out
+}

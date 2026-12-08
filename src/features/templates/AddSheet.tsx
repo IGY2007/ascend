@@ -12,7 +12,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { toast } from 'sonner'
-import { ROUTINE_LIBRARY } from '@/domain/routine-library'
+import { LIBRARY_CATEGORIES, ROUTINE_LIBRARY } from '@/domain/routine-library'
 import type { LucideIcon } from 'lucide-react'
 import { Sheet } from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
@@ -150,41 +150,53 @@ export function AddSheet({
       )}
 
       {mode === 'library' && (
-        <ul className="space-y-2 pt-1">
-          {ROUTINE_LIBRARY.map((r) => {
-            const added = templates?.some((tpl) => tpl.name === r.name)
-            return (
-              <li key={r.id}>
-                <button
-                  type="button"
-                  disabled={added}
-                  onClick={async () => {
-                    const id = await templatesService.addFromLibrary(r)
-                    toast.success(w.libraryAdded)
-                    onOpenChange(false)
-                    navigate(`/workouts/${id}`)
-                  }}
-                  className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-left transition-transform active:scale-[0.99] disabled:opacity-50"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-semibold">{routineText(r.name)}</span>
-                    <span className="block truncate text-sm text-muted">
-                      {routineText(r.description)}
-                    </span>
-                    <span className="block num text-xs text-subtle">
-                      {t.home.exercises(r.exercises.length)} · {t.home.approxMinutes(r.minutes)}
-                    </span>
-                  </span>
-                  {added ? (
-                    <Check className="size-5 shrink-0 text-success" />
-                  ) : (
-                    <Plus className="size-5 shrink-0 text-accent-2" />
-                  )}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+        <div className="space-y-5 pt-1">
+          {LIBRARY_CATEGORIES.map((cat) => (
+            <section key={cat}>
+              <h3 className="mb-2 px-1 text-sm font-semibold text-muted">
+                {w.libraryCategories[cat]}
+              </h3>
+              <ul className="space-y-2">
+                {ROUTINE_LIBRARY.filter((r) => r.category === cat).map((r) => {
+                  const added = templates?.some((tpl) => tpl.name === r.name)
+                  return (
+                    <li key={r.id}>
+                      <button
+                        type="button"
+                        disabled={added}
+                        onClick={async () => {
+                          const id = await templatesService.addFromLibrary(r)
+                          toast.success(w.libraryAdded)
+                          onOpenChange(false)
+                          navigate(`/workouts/${id}`)
+                        }}
+                        className="flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 text-left transition-transform active:scale-[0.99] disabled:opacity-50"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate font-semibold">
+                            {routineText(r.name)}
+                          </span>
+                          <span className="block truncate text-sm text-muted">
+                            {routineText(r.description)}
+                          </span>
+                          <span className="block num text-xs text-subtle">
+                            {t.home.exercises(r.exercises.length)} ·{' '}
+                            {t.home.approxMinutes(r.minutes)}
+                          </span>
+                        </span>
+                        {added ? (
+                          <Check className="size-5 shrink-0 text-success" />
+                        ) : (
+                          <Plus className="size-5 shrink-0 text-accent-2" />
+                        )}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
       )}
 
       {mode === 'create' && (

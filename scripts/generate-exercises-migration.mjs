@@ -10,7 +10,9 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CSV = join(ROOT, 'ejercicios-base.csv')
-const OUT = join(ROOT, 'supabase/migrations/0002_global_exercises.sql')
+// 0002 ya puede estar aplicada en el proyecto remoto: la biblioteca ampliada va en una migración
+// nueva (upsert idempotente con todos los ejercicios, mismos ids).
+const OUT = join(ROOT, 'supabase/migrations/0003_more_global_exercises.sql')
 // Copia para la app (modo local / offline): mismos ids que en la base.
 const OUT_TS = join(ROOT, 'src/data/global-exercises.ts')
 
@@ -42,7 +44,7 @@ const EQUIPMENT = {
   otro: 'other',
 }
 // Ejercicios que se registran por tiempo en vez de repeticiones.
-const TIMED = new Set(['plancha'])
+const TIMED = new Set(['plancha', 'plancha lateral'])
 
 function uuidv5(name, namespace) {
   const ns = Buffer.from(namespace.replace(/-/g, ''), 'hex')
@@ -59,12 +61,13 @@ const sql = (s) => `'${s.replace(/'/g, "''")}'`
 
 const lines = readFileSync(CSV, 'utf8').trim().split(/\r?\n/)
 const header = lines.shift()
-if (header !== 'nombre,grupo,equipamiento,nombre_en') throw new Error(`Encabezado inesperado: ${header}`)
+if (header !== 'nombre,grupo,equipamiento,nombre_en,fotos') throw new Error(`Encabezado inesperado: ${header}`)
 
 const seen = new Set()
 const items = []
 const rows = lines.map((line, i) => {
-  const [name, group, equipment, nameEn, ...rest] = line.split(',').map((s) => s.trim())
+  // fotos: carpeta de free-exercise-db de donde salen las fotos (vacío si ya están en public/)
+  const [name, group, equipment, nameEn, , ...rest] = line.split(',').map((s) => s.trim())
   if (rest.length || !name || !nameEn) throw new Error(`Línea ${i + 2} inválida: ${line}`)
   const muscle = MUSCLES[group.toLowerCase()]
   const equip = EQUIPMENT[equipment.toLowerCase()]
@@ -80,7 +83,7 @@ const rows = lines.map((line, i) => {
 })
 
 const out = `-- =============================================================================
--- ASCEND — 0002_global_exercises
+-- ASCEND — 0003_more_global_exercises
 -- Biblioteca global de ejercicios (owner_user_id = null), generada desde ejercicios-base.csv
 -- con scripts/generate-exercises-migration.mjs. NO editar a mano: editá el CSV y regenerá
 -- en una migración nueva.

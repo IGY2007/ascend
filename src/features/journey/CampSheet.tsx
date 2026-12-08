@@ -2,38 +2,11 @@ import { Lock, Sparkles } from 'lucide-react'
 import { Sheet } from '@/components/ui/sheet'
 import { Tip } from '@/components/ui/tip'
 import { CAMPS, type CampId } from '@/domain/journey'
-import {
-  HAIR_COLORS,
-  SHIRT_COLORS,
-  SHOES_COLORS,
-  unlocksAtLevel,
-  type AvatarConfig,
-} from '@/domain/avatar'
+import { unlocksAtLevel } from '@/domain/avatar'
+import { unlockLabel } from '@/features/avatar/unlock-label'
 import { t } from '@/i18n'
 
 const j = t.journey
-const av = t.avatar
-
-/** Nombre legible de un desbloqueo del personaje (ej.: "Gorra", "Color de pelo"). */
-function unlockLabel(field: keyof AvatarConfig, value: string): { label: string; color?: string } {
-  const lists: Partial<Record<keyof AvatarConfig, Record<string, string>>> = {
-    hair: av.hairStyles,
-    eyes: av.eyeStyles,
-    facial: av.facials,
-    outfit: av.outfits,
-    headwear: av.headwears,
-    eyewear: av.eyewears,
-    extra: av.extras,
-  }
-  const colors: Partial<Record<keyof AvatarConfig, [string, readonly string[]]>> = {
-    hairColor: [av.hairColor, HAIR_COLORS],
-    shirtColor: [av.color, SHIRT_COLORS],
-    shoesColor: [av.shoes, SHOES_COLORS],
-  }
-  const c = colors[field]
-  if (c) return { label: c[0], color: c[1][Number(value)] }
-  return { label: lists[field]?.[value] ?? value }
-}
 
 /** La historia de un campamento del viaje y lo que desbloquea. */
 export function CampSheet({

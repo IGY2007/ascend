@@ -33,6 +33,13 @@ const SHAPES = [
 ]
 const BG = [14, 11, 22]
 
+/**
+ * Ícono de la app (el que se ve en el iPhone): dorado, con el pico oscuro y el chevron violeta.
+ * Las pantallas de arranque siguen oscuras (igual que el primer cuadro del splash animado).
+ */
+const ICON = { bg: [250, 204, 21], glow: [255, 236, 150], peak: [26, 19, 0], chevron: [124, 58, 237] }
+const SPLASH = { bg: BG, glow: [124, 58, 237], peak: SHAPES[0].color, chevron: SHAPES[1].color }
+
 // ---- PNG ----
 const CRC_TABLE = new Uint32Array(256).map((_, n) => {
   let c = n
@@ -94,7 +101,7 @@ function shapeAt(x, y) {
  * @param {number} height
  * @param {{ logoSize: number, glow?: boolean }} opts logoSize en px (lado de la grilla 24×24)
  */
-function render(width, height, { logoSize, glow = false }) {
+function render(width, height, { logoSize, glow = false, theme = SPLASH }) {
   const rgb = Buffer.alloc(width * height * 3)
   const cx = width / 2
   const cy = height / 2
@@ -105,12 +112,12 @@ function render(width, height, { logoSize, glow = false }) {
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
-      let base = BG
+      let base = theme.bg
       if (glow) {
-        // Brillo violeta muy sutil detrás del logo
+        // Brillo muy sutil detrás del logo
         const d = Math.hypot(x - cx, y - cy * 0.9) / (width * 0.6)
-        const a = Math.max(0, 1 - d) ** 2 * 0.28
-        base = BG.map((c, i) => c + ([124, 58, 237][i] - c) * a)
+        const a = Math.max(0, 1 - d) ** 2 * 0.35
+        base = theme.bg.map((c, i) => c + (theme.glow[i] - c) * a)
       }
       let r = 0,
         g = 0,
@@ -121,7 +128,8 @@ function render(width, height, { logoSize, glow = false }) {
           for (let sx = 0; sx < SS; sx++) {
             const gx = (x + (sx + 0.5) / SS - ox) / scale
             const gy = (y + (sy + 0.5) / SS - oy) / scale
-            const c = shapeAt(gx, gy) ?? base
+            const hit = shapeAt(gx, gy)
+            const c = hit ? (hit === SHAPES[0].color ? theme.peak : theme.chevron) : base
             r += c[0]
             g += c[1]
             b += c[2]
@@ -151,20 +159,20 @@ function write(rel, data) {
 }
 
 // ---- Íconos ----
-write('icons/icon-192.png', render(192, 192, { logoSize: 120, glow: true }))
-write('icons/icon-512.png', render(512, 512, { logoSize: 320, glow: true }))
+write('icons/icon-192.png', render(192, 192, { logoSize: 120, glow: true, theme: ICON }))
+write('icons/icon-512.png', render(512, 512, { logoSize: 320, glow: true, theme: ICON }))
 // Maskable: el contenido tiene que entrar en el 80% central
-write('icons/icon-maskable-512.png', render(512, 512, { logoSize: 250, glow: true }))
-write('apple-touch-icon.png', render(180, 180, { logoSize: 112, glow: true }))
+write('icons/icon-maskable-512.png', render(512, 512, { logoSize: 250, glow: true, theme: ICON }))
+write('apple-touch-icon.png', render(180, 180, { logoSize: 112, glow: true, theme: ICON }))
 
 // ---- Favicon SVG ----
 const svgPaths = SHAPES.map(
-  ({ points, color }) =>
-    `<polyline points="${points.map((p) => p.join(',')).join(' ')}" stroke="rgb(${color.join(',')})"/>`,
+  ({ points }, i) =>
+    `<polyline points="${points.map((p) => p.join(',')).join(' ')}" stroke="rgb(${(i === 0 ? ICON.peak : ICON.chevron).join(',')})"/>`,
 ).join('')
 write(
   'favicon.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0E0B16"/><g fill="none" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round">${svgPaths}</g></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#FACC15"/><g fill="none" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round">${svgPaths}</g></svg>\n`,
 )
 
 // ---- Pantallas de inicio de iOS (apple-touch-startup-image) ----

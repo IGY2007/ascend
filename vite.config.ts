@@ -78,7 +78,8 @@ export default defineConfig(({ command, mode }) => {
         workbox: {
           // Solo el app shell. Los datos de Supabase NUNCA se cachean en el service worker:
           // el modo offline de datos lo maneja Dexie.
-          globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+          // Los guías (Zeus y Atenea) también, para que aparezcan sin conexión.
+          globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'guides/**/*.webp'],
           // Las pantallas de inicio de iOS no hacen falta offline. De Inter solo se precachean
           // latin y latin-ext: el resto de los alfabetos el navegador ni los pide (unicode-range).
           globIgnores: ['splash/**', '**/inter-{cyrillic,greek,vietnamese}*'],
@@ -91,7 +92,7 @@ export default defineConfig(({ command, mode }) => {
               handler: 'CacheFirst',
               options: {
                 cacheName: 'exercise-images',
-                expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 365 },
+                expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 365 },
               },
             },
           ],

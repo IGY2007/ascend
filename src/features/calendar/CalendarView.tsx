@@ -85,6 +85,13 @@ export function CalendarView() {
             const label = c.openDay(formatLongDate(fromDateKey(date)))
             const body = (
               <>
+                {/* Arriba del número: luna llena si entrenaste, media luna si descansaste */}
+                <span className="flex h-3.5 items-center justify-center" aria-hidden>
+                  {trained && inMonth && (
+                    <span className="size-3 rounded-full bg-gold shadow-[0_0_6px_rgb(250_204_21/0.7)]" />
+                  )}
+                  {rested && <Moon className="size-3.5 fill-current text-gold" />}
+                </span>
                 <span
                   className={cn(
                     'grid size-8 place-items-center rounded-full num text-sm font-semibold transition-colors',
@@ -95,16 +102,15 @@ export function CalendarView() {
                 >
                   {fromDateKey(date).getDate()}
                 </span>
-                <span className="flex h-3 items-center gap-1" aria-hidden>
+                <span className="flex h-2 items-center" aria-hidden>
                   {cardio && <span className="size-2 rounded-full bg-cardio" />}
-                  {rested && <Moon className="size-3 fill-current text-gold" />}
                 </span>
               </>
             )
             return future ? (
               <span
                 key={date}
-                className="flex h-12 flex-col items-center justify-center gap-1 opacity-35"
+                className="flex h-14 flex-col items-center justify-center gap-0.5 opacity-35"
               >
                 {body}
               </span>
@@ -114,7 +120,7 @@ export function CalendarView() {
                 to={`/day/${date}`}
                 aria-label={label}
                 className={cn(
-                  'flex h-12 flex-col items-center justify-center gap-1 rounded-xl transition-colors hover:bg-card-2 active:bg-card-2',
+                  'flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl transition-colors hover:bg-card-2 active:bg-card-2',
                   !inMonth && 'opacity-50',
                 )}
               >
@@ -126,7 +132,7 @@ export function CalendarView() {
 
         <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-muted">
           <span className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-accent" />
+            <span className="size-3 rounded-full bg-gold" />
             {c.legendWorkout}
           </span>
           <span className="flex items-center gap-1.5">
@@ -134,7 +140,7 @@ export function CalendarView() {
             {c.legendCardio}
           </span>
           <span className="flex items-center gap-1.5">
-            <Moon className="size-3 fill-current text-gold" />
+            <Moon className="size-3.5 fill-current text-gold" />
             {c.legendRest}
           </span>
         </div>

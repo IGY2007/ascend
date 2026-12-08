@@ -35,7 +35,8 @@ export function HomePage() {
   const trainedToday = (history ?? []).some((s) => toDateKey(new Date(s.startedAt)) === todayKey)
 
   return (
-    <>
+    // Pantalla fija: ocupa justo el alto disponible (sin scroll) y el personaje se adapta
+    <div className="flex h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-7rem)] min-h-[34rem] flex-col md:h-auto">
       <p className="text-sm font-medium text-muted first-letter:uppercase">{formatLongDate(now)}</p>
       <header className="mt-1 mb-5 flex items-center justify-between gap-3">
         <h1 className="min-w-0 truncate text-[1.6rem] leading-tight font-bold tracking-tight">
@@ -68,9 +69,9 @@ export function HomePage() {
 
       <ActiveWorkoutBanner />
 
-      <HeroCard trainedToday={trainedToday} />
+      <HeroCard trainedToday={trainedToday} className="min-h-0 flex-1" />
 
-      <WeekCard className="mt-4" />
-    </>
+      <WeekCard className="mt-3 shrink-0" />
+    </div>
   )
 }

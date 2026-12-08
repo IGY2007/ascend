@@ -1,82 +1,225 @@
-nombre,grupo,equipamiento,nombre_en
-Press banca plano con barra,pecho,barra,Barbell Bench Press
-Press banca inclinado con barra,pecho,barra,Incline Barbell Bench Press
-Press banca declinado con barra,pecho,barra,Decline Barbell Bench Press
-Press plano con mancuernas,pecho,mancuernas,Dumbbell Bench Press
-Press inclinado con mancuernas,pecho,mancuernas,Incline Dumbbell Press
-Aperturas con mancuernas,pecho,mancuernas,Dumbbell Fly
-Press de pecho en máquina,pecho,máquina,Machine Chest Press
-Pec deck (contractora),pecho,máquina,Pec Deck Fly
-Cruces en polea alta,pecho,polea,High Cable Crossover
-Cruces en polea baja,pecho,polea,Low Cable Crossover
-Fondos en paralelas (pecho),pecho,peso corporal,Chest Dips
-Flexiones de brazos,pecho,peso corporal,Push-Up
-Dominadas,espalda,peso corporal,Pull-Up
-Dominadas supinas (chin-ups),espalda,peso corporal,Chin-Up
-Jalón al pecho,espalda,polea,Lat Pulldown
-Jalón con agarre estrecho,espalda,polea,Close-Grip Lat Pulldown
-Remo con barra,espalda,barra,Barbell Row
-Remo con mancuerna a una mano,espalda,mancuernas,One-Arm Dumbbell Row
-Remo en polea baja (gironda),espalda,polea,Seated Cable Row
-Remo en máquina,espalda,máquina,Machine Row
-Remo en barra T,espalda,barra,T-Bar Row
-Pullover en polea alta,espalda,polea,Cable Pullover
-Peso muerto convencional,espalda,barra,Conventional Deadlift
-Hiperextensiones lumbares,espalda,peso corporal,Back Extension
-Press militar con barra,hombros,barra,Barbell Overhead Press
-Press de hombros con mancuernas,hombros,mancuernas,Dumbbell Shoulder Press
-Press de hombros en máquina,hombros,máquina,Machine Shoulder Press
-Press Arnold,hombros,mancuernas,Arnold Press
-Elevaciones laterales con mancuernas,hombros,mancuernas,Dumbbell Lateral Raise
-Elevaciones laterales en polea,hombros,polea,Cable Lateral Raise
-Elevaciones frontales,hombros,mancuernas,Front Raise
-Pájaros (vuelos posteriores),hombros,mancuernas,Reverse Dumbbell Fly
-Reverse pec deck,hombros,máquina,Reverse Pec Deck
-Face pull,hombros,polea,Face Pull
-Encogimientos con mancuernas,hombros,mancuernas,Dumbbell Shrug
-Curl con barra,bíceps,barra,Barbell Curl
-Curl con barra Z,bíceps,barra,EZ-Bar Curl
-Curl con mancuernas alterno,bíceps,mancuernas,Alternating Dumbbell Curl
-Curl martillo,bíceps,mancuernas,Hammer Curl
-Curl inclinado con mancuernas,bíceps,mancuernas,Incline Dumbbell Curl
-Curl predicador (banco Scott),bíceps,máquina,Preacher Curl
-Curl en polea,bíceps,polea,Cable Curl
-Curl concentrado,bíceps,mancuernas,Concentration Curl
-Extensión de tríceps en polea con cuerda,tríceps,polea,Rope Triceps Pushdown
-Extensión de tríceps en polea con barra,tríceps,polea,Bar Triceps Pushdown
-Press francés,tríceps,barra,Skull Crusher
-Extensión de tríceps sobre la cabeza con mancuerna,tríceps,mancuernas,Overhead Dumbbell Triceps Extension
-Extensión de tríceps sobre la cabeza en polea,tríceps,polea,Overhead Cable Triceps Extension
-Fondos en paralelas (tríceps),tríceps,peso corporal,Triceps Dips
-Press banca agarre cerrado,tríceps,barra,Close-Grip Bench Press
-Patada de tríceps,tríceps,mancuernas,Triceps Kickback
-Sentadilla con barra,cuádriceps,barra,Barbell Back Squat
-Sentadilla frontal,cuádriceps,barra,Front Squat
-Sentadilla hack,cuádriceps,máquina,Hack Squat
-Prensa de piernas,cuádriceps,máquina,Leg Press
-Extensión de cuádriceps,cuádriceps,máquina,Leg Extension
-Sentadilla búlgara,cuádriceps,mancuernas,Bulgarian Split Squat
-Zancadas con mancuernas,cuádriceps,mancuernas,Dumbbell Lunge
-Sentadilla goblet,cuádriceps,mancuernas,Goblet Squat
-Peso muerto rumano,isquiotibiales,barra,Romanian Deadlift
-Peso muerto rumano con mancuernas,isquiotibiales,mancuernas,Dumbbell Romanian Deadlift
-Curl femoral acostado,isquiotibiales,máquina,Lying Leg Curl
-Curl femoral sentado,isquiotibiales,máquina,Seated Leg Curl
-Buenos días,isquiotibiales,barra,Good Morning
-Hip thrust con barra,glúteos,barra,Barbell Hip Thrust
-Hip thrust en máquina,glúteos,máquina,Machine Hip Thrust
-Puente de glúteos,glúteos,peso corporal,Glute Bridge
-Patada de glúteo en polea,glúteos,polea,Cable Glute Kickback
-Abducción de cadera en máquina,glúteos,máquina,Hip Abduction Machine
-Step-up al cajón,glúteos,mancuernas,Box Step-Up
-Elevación de talones de pie,gemelos,máquina,Standing Calf Raise
-Elevación de talones sentado,gemelos,máquina,Seated Calf Raise
-Elevación de talones en prensa,gemelos,máquina,Leg Press Calf Raise
-Crunch abdominal,abdominales,peso corporal,Crunch
-Crunch en polea,abdominales,polea,Cable Crunch
-Elevación de piernas colgado,abdominales,peso corporal,Hanging Leg Raise
-Elevación de piernas en banco,abdominales,peso corporal,Lying Leg Raise
-Plancha,abdominales,peso corporal,Plank
-Rueda abdominal,abdominales,otro,Ab Wheel Rollout
-Russian twist,abdominales,peso corporal,Russian Twist
-Pallof press,abdominales,polea,Pallof Press
+nombre,grupo,equipamiento,nombre_en,fotos
+Press banca plano con barra,pecho,barra,Barbell Bench Press,
+Press banca inclinado con barra,pecho,barra,Incline Barbell Bench Press,
+Press banca declinado con barra,pecho,barra,Decline Barbell Bench Press,
+Press plano con mancuernas,pecho,mancuernas,Dumbbell Bench Press,
+Press inclinado con mancuernas,pecho,mancuernas,Incline Dumbbell Press,
+Aperturas con mancuernas,pecho,mancuernas,Dumbbell Fly,
+Press de pecho en máquina,pecho,máquina,Machine Chest Press,
+Pec deck (contractora),pecho,máquina,Pec Deck Fly,
+Cruces en polea alta,pecho,polea,High Cable Crossover,
+Cruces en polea baja,pecho,polea,Low Cable Crossover,
+Fondos en paralelas (pecho),pecho,peso corporal,Chest Dips,
+Flexiones de brazos,pecho,peso corporal,Push-Up,
+Dominadas,espalda,peso corporal,Pull-Up,
+Dominadas supinas (chin-ups),espalda,peso corporal,Chin-Up,
+Jalón al pecho,espalda,polea,Lat Pulldown,
+Jalón con agarre estrecho,espalda,polea,Close-Grip Lat Pulldown,
+Remo con barra,espalda,barra,Barbell Row,
+Remo con mancuerna a una mano,espalda,mancuernas,One-Arm Dumbbell Row,
+Remo en polea baja (gironda),espalda,polea,Seated Cable Row,
+Remo en máquina,espalda,máquina,Machine Row,
+Remo en barra T,espalda,barra,T-Bar Row,
+Pullover en polea alta,espalda,polea,Cable Pullover,
+Peso muerto convencional,espalda,barra,Conventional Deadlift,
+Hiperextensiones lumbares,espalda,peso corporal,Back Extension,
+Press militar con barra,hombros,barra,Barbell Overhead Press,
+Press de hombros con mancuernas,hombros,mancuernas,Dumbbell Shoulder Press,
+Press de hombros en máquina,hombros,máquina,Machine Shoulder Press,
+Press Arnold,hombros,mancuernas,Arnold Press,
+Elevaciones laterales con mancuernas,hombros,mancuernas,Dumbbell Lateral Raise,
+Elevaciones laterales en polea,hombros,polea,Cable Lateral Raise,
+Elevaciones frontales,hombros,mancuernas,Front Raise,
+Pájaros (vuelos posteriores),hombros,mancuernas,Reverse Dumbbell Fly,
+Reverse pec deck,hombros,máquina,Reverse Pec Deck,
+Face pull,hombros,polea,Face Pull,
+Encogimientos con mancuernas,hombros,mancuernas,Dumbbell Shrug,
+Curl con barra,bíceps,barra,Barbell Curl,
+Curl con barra Z,bíceps,barra,EZ-Bar Curl,
+Curl con mancuernas alterno,bíceps,mancuernas,Alternating Dumbbell Curl,
+Curl martillo,bíceps,mancuernas,Hammer Curl,
+Curl inclinado con mancuernas,bíceps,mancuernas,Incline Dumbbell Curl,
+Curl predicador (banco Scott),bíceps,máquina,Preacher Curl,
+Curl en polea,bíceps,polea,Cable Curl,
+Curl concentrado,bíceps,mancuernas,Concentration Curl,
+Extensión de tríceps en polea con cuerda,tríceps,polea,Rope Triceps Pushdown,
+Extensión de tríceps en polea con barra,tríceps,polea,Bar Triceps Pushdown,
+Press francés,tríceps,barra,Skull Crusher,
+Extensión de tríceps sobre la cabeza con mancuerna,tríceps,mancuernas,Overhead Dumbbell Triceps Extension,
+Extensión de tríceps sobre la cabeza en polea,tríceps,polea,Overhead Cable Triceps Extension,
+Fondos en paralelas (tríceps),tríceps,peso corporal,Triceps Dips,
+Press banca agarre cerrado,tríceps,barra,Close-Grip Bench Press,
+Patada de tríceps,tríceps,mancuernas,Triceps Kickback,
+Sentadilla con barra,cuádriceps,barra,Barbell Back Squat,
+Sentadilla frontal,cuádriceps,barra,Front Squat,
+Sentadilla hack,cuádriceps,máquina,Hack Squat,
+Prensa de piernas,cuádriceps,máquina,Leg Press,
+Extensión de cuádriceps,cuádriceps,máquina,Leg Extension,
+Sentadilla búlgara,cuádriceps,mancuernas,Bulgarian Split Squat,
+Zancadas con mancuernas,cuádriceps,mancuernas,Dumbbell Lunge,
+Sentadilla goblet,cuádriceps,mancuernas,Goblet Squat,
+Peso muerto rumano,isquiotibiales,barra,Romanian Deadlift,
+Peso muerto rumano con mancuernas,isquiotibiales,mancuernas,Dumbbell Romanian Deadlift,
+Curl femoral acostado,isquiotibiales,máquina,Lying Leg Curl,
+Curl femoral sentado,isquiotibiales,máquina,Seated Leg Curl,
+Buenos días,isquiotibiales,barra,Good Morning,
+Hip thrust con barra,glúteos,barra,Barbell Hip Thrust,
+Hip thrust en máquina,glúteos,máquina,Machine Hip Thrust,
+Puente de glúteos,glúteos,peso corporal,Glute Bridge,
+Patada de glúteo en polea,glúteos,polea,Cable Glute Kickback,
+Abducción de cadera en máquina,glúteos,máquina,Hip Abduction Machine,
+Step-up al cajón,glúteos,mancuernas,Box Step-Up,
+Elevación de talones de pie,gemelos,máquina,Standing Calf Raise,
+Elevación de talones sentado,gemelos,máquina,Seated Calf Raise,
+Elevación de talones en prensa,gemelos,máquina,Leg Press Calf Raise,
+Crunch abdominal,abdominales,peso corporal,Crunch,
+Crunch en polea,abdominales,polea,Cable Crunch,
+Elevación de piernas colgado,abdominales,peso corporal,Hanging Leg Raise,
+Elevación de piernas en banco,abdominales,peso corporal,Lying Leg Raise,
+Plancha,abdominales,peso corporal,Plank,
+Rueda abdominal,abdominales,otro,Ab Wheel Rollout,
+Russian twist,abdominales,peso corporal,Russian Twist,
+Pallof press,abdominales,polea,Pallof Press,
+Press banca con agarre ancho,pecho,barra,Wide-Grip Barbell Bench Press,Wide-Grip_Barbell_Bench_Press
+Press declinado con mancuernas,pecho,mancuernas,Decline Dumbbell Bench Press,Decline_Dumbbell_Bench_Press
+Press plano con mancuernas agarre neutro,pecho,mancuernas,Neutral-Grip Dumbbell Bench Press,Dumbbell_Bench_Press_with_Neutral_Grip
+Aperturas inclinadas con mancuernas,pecho,mancuernas,Incline Dumbbell Fly,Incline_Dumbbell_Flyes
+Aperturas declinadas con mancuernas,pecho,mancuernas,Decline Dumbbell Fly,Decline_Dumbbell_Flyes
+Press de pecho en polea,pecho,polea,Cable Chest Press,Cable_Chest_Press
+Aperturas en polea en banco plano,pecho,polea,Flat Bench Cable Fly,Flat_Bench_Cable_Flyes
+Aperturas inclinadas en polea,pecho,polea,Incline Cable Fly,Incline_Cable_Flye
+Press banca en Smith,pecho,smith,Smith Machine Bench Press,Smith_Machine_Bench_Press
+Press inclinado en Smith,pecho,smith,Smith Machine Incline Press,Smith_Machine_Incline_Bench_Press
+Press inclinado en máquina,pecho,máquina,Incline Chest Press Machine,Leverage_Incline_Chest_Press
+Press declinado en máquina,pecho,máquina,Decline Chest Press Machine,Leverage_Decline_Chest_Press
+Pullover con mancuerna,pecho,mancuernas,Dumbbell Pullover,Straight-Arm_Dumbbell_Pullover
+Flexiones inclinadas,pecho,peso corporal,Incline Push-Up,Incline_Push-Up
+Flexiones declinadas,pecho,peso corporal,Decline Push-Up,Decline_Push-Up
+Flexiones con agarre ancho,pecho,peso corporal,Wide Push-Up,Push-Up_Wide
+Svend press,pecho,otro,Svend Press,Svend_Press
+Floor press con mancuernas,pecho,mancuernas,Dumbbell Floor Press,Dumbbell_Floor_Press
+Dominadas asistidas con banda,espalda,banda,Band-Assisted Pull-Up,Band_Assisted_Pull-Up
+Dominadas con lastre,espalda,otro,Weighted Pull-Up,Weighted_Pull_Ups
+Jalón con agarre supino,espalda,polea,Underhand Lat Pulldown,Underhand_Cable_Pulldowns
+Jalón a una mano,espalda,polea,One-Arm Lat Pulldown,One_Arm_Lat_Pulldown
+Remo con mancuernas apoyado en banco inclinado,espalda,mancuernas,Chest-Supported Dumbbell Row,Dumbbell_Incline_Row
+Remo con dos mancuernas,espalda,mancuernas,Bent-Over Dumbbell Row,Bent_Over_Two-Dumbbell_Row
+Remo con barra agarre supino,espalda,barra,Reverse-Grip Barbell Row,Reverse_Grip_Bent-Over_Rows
+Remo invertido,espalda,peso corporal,Inverted Row,Inverted_Row
+Remo en polea a una mano,espalda,polea,One-Arm Cable Row,Seated_One-arm_Cable_Pulley_Rows
+Remo en Smith,espalda,smith,Smith Machine Row,Smith_Machine_Bent_Over_Row
+Remo alto en máquina,espalda,máquina,High Row Machine,Leverage_High_Row
+Remo con kettlebell,espalda,kettlebell,Kettlebell Row,One-Arm_Kettlebell_Row
+Remo renegade,espalda,mancuernas,Renegade Row,Alternating_Renegade_Row
+Remo landmine a una mano,espalda,barra,One-Arm Landmine Row,One-Arm_Long_Bar_Row
+Rack pull,espalda,barra,Rack Pull,Rack_Pulls
+Peso muerto con déficit,espalda,barra,Deficit Deadlift,Deficit_Deadlift
+Encogimientos con barra,hombros,barra,Barbell Shrug,Barbell_Shrug
+Encogimientos en polea,hombros,polea,Cable Shrug,Cable_Shrugs
+Press militar sentado con barra,hombros,barra,Seated Barbell Overhead Press,Seated_Barbell_Military_Press
+Press de hombros con mancuernas de pie,hombros,mancuernas,Standing Dumbbell Press,Standing_Dumbbell_Press
+Press de hombros en Smith,hombros,smith,Smith Machine Overhead Press,Smith_Machine_Overhead_Shoulder_Press
+Press de hombros en polea,hombros,polea,Cable Shoulder Press,Cable_Shoulder_Press
+Push press,hombros,barra,Push Press,Push_Press
+Press con kettlebells,hombros,kettlebell,Kettlebell Overhead Press,Two-Arm_Kettlebell_Military_Press
+Elevaciones laterales sentado,hombros,mancuernas,Seated Lateral Raise,Seated_Side_Lateral_Raise
+Elevaciones laterales con banda,hombros,banda,Band Lateral Raise,Lateral_Raise_-_With_Bands
+Elevaciones frontales con disco,hombros,otro,Plate Front Raise,Front_Plate_Raise
+Elevaciones frontales en polea,hombros,polea,Cable Front Raise,Front_Cable_Raise
+Vuelos posteriores en polea,hombros,polea,Cable Rear Delt Fly,Cable_Rear_Delt_Fly
+Remo al mentón con barra,hombros,barra,Barbell Upright Row,Upright_Barbell_Row
+Remo al mentón en polea,hombros,polea,Cable Upright Row,Upright_Cable_Row
+Rotación externa en polea,hombros,polea,Cable External Rotation,External_Rotation_with_Cable
+Rotación externa con banda,hombros,banda,Band External Rotation,External_Rotation_with_Band
+Aperturas con banda,hombros,banda,Band Pull-Apart,Band_Pull_Apart
+Halo con kettlebell,hombros,kettlebell,Kettlebell Halo,Kettlebell_Halo
+Flexiones en vertical (handstand),hombros,peso corporal,Handstand Push-Up,Handstand_Push-Ups
+Press cubano,hombros,mancuernas,Cuban Press,Cuban_Press
+Curl martillo en polea con cuerda,bíceps,polea,Cable Rope Hammer Curl,Cable_Hammer_Curls_-_Rope_Attachment
+Curl predicador en polea,bíceps,polea,Cable Preacher Curl,Cable_Preacher_Curl
+Curl araña,bíceps,mancuernas,Spider Curl,Spider_Curl
+Curl Zottman,bíceps,mancuernas,Zottman Curl,Zottman_Curl
+Curl en máquina,bíceps,máquina,Machine Bicep Curl,Machine_Bicep_Curl
+Curl sobre la cabeza en polea,bíceps,polea,Overhead Cable Curl,Overhead_Cable_Curl
+Curl arrastrado (drag curl),bíceps,barra,Drag Curl,Drag_Curl
+Curl predicador con mancuerna,bíceps,mancuernas,One-Arm Dumbbell Preacher Curl,One_Arm_Dumbbell_Preacher_Curl
+Curl martillo cruzado,bíceps,mancuernas,Cross-Body Hammer Curl,Cross_Body_Hammer_Curl
+Curl con mancuernas sentado,bíceps,mancuernas,Seated Dumbbell Curl,Seated_Dumbbell_Curl
+Curl en polea a una mano,bíceps,polea,One-Arm Cable Curl,Standing_One-Arm_Cable_Curl
+Extensión de tríceps en polea con barra V,tríceps,polea,V-Bar Pushdown,Triceps_Pushdown_-_V-Bar_Attachment
+Extensión de tríceps con agarre inverso,tríceps,polea,Reverse-Grip Pushdown,Reverse_Grip_Triceps_Pushdown
+Extensión de tríceps a una mano en polea,tríceps,polea,One-Arm Cable Pushdown,Cable_One_Arm_Tricep_Extension
+Rompecráneos con barra Z,tríceps,barra,EZ-Bar Skull Crusher,EZ-Bar_Skullcrusher
+Press francés con mancuernas,tríceps,mancuernas,Lying Dumbbell Triceps Extension,Lying_Dumbbell_Tricep_Extension
+Fondos en banco,tríceps,peso corporal,Bench Dips,Bench_Dips
+Fondos en máquina,tríceps,máquina,Dip Machine,Dip_Machine
+Flexiones cerradas (diamante),tríceps,peso corporal,Close-Grip Push-Up,Push-Ups_-_Close_Triceps_Position
+Press JM,tríceps,barra,JM Press,JM_Press
+Extensión de tríceps en máquina,tríceps,máquina,Machine Triceps Extension,Machine_Triceps_Extension
+Press Tate,tríceps,mancuernas,Tate Press,Tate_Press
+Press cerrado con mancuernas,tríceps,mancuernas,Close-Grip Dumbbell Press,Close-Grip_Dumbbell_Press
+Curl inverso con barra,antebrazos,barra,Reverse Barbell Curl,Reverse_Barbell_Curl
+Curl de muñeca con barra,antebrazos,barra,Barbell Wrist Curl,Palms-Up_Barbell_Wrist_Curl_Over_A_Bench
+Curl de muñeca inverso con barra,antebrazos,barra,Reverse Barbell Wrist Curl,Palms-Down_Wrist_Curl_Over_A_Bench
+Curl de muñeca con mancuernas,antebrazos,mancuernas,Dumbbell Wrist Curl,Seated_Dumbbell_Palms-Up_Wrist_Curl
+Rodillo de muñeca,antebrazos,otro,Wrist Roller,Wrist_Roller
+Pinza con discos,antebrazos,otro,Plate Pinch,Plate_Pinch
+Sentadilla en Smith,cuádriceps,smith,Smith Machine Squat,Smith_Machine_Squat
+Sentadilla con mancuernas,cuádriceps,mancuernas,Dumbbell Squat,Dumbbell_Squat
+Sentadilla sin peso,cuádriceps,peso corporal,Bodyweight Squat,Bodyweight_Squat
+Sentadilla al cajón,cuádriceps,barra,Box Squat,Box_Squat
+Sentadilla Zercher,cuádriceps,barra,Zercher Squat,Zercher_Squats
+Sentadilla con salto,cuádriceps,peso corporal,Jump Squat,Freehand_Jump_Squat
+Sentadilla sissy,cuádriceps,peso corporal,Sissy Squat,Weighted_Sissy_Squat
+Sentadilla hack con barra,cuádriceps,barra,Barbell Hack Squat,Barbell_Hack_Squat
+Prensa con pies juntos,cuádriceps,máquina,Narrow-Stance Leg Press,Narrow_Stance_Leg_Press
+Extensión de cuádriceps a una pierna,cuádriceps,máquina,Single-Leg Leg Extension,Single-Leg_Leg_Extension
+Zancadas con barra,cuádriceps,barra,Barbell Lunge,Barbell_Lunge
+Zancadas caminando,cuádriceps,peso corporal,Walking Lunge,Bodyweight_Walking_Lunge
+Zancadas hacia atrás con mancuernas,cuádriceps,mancuernas,Dumbbell Reverse Lunge,Dumbbell_Rear_Lunge
+Sentadilla dividida con mancuernas,cuádriceps,mancuernas,Dumbbell Split Squat,Split_Squat_with_Dumbbells
+Step-up con barra,cuádriceps,barra,Barbell Step-Up,Barbell_Step_Ups
+Sentadilla frontal con kettlebells,cuádriceps,kettlebell,Double Kettlebell Front Squat,Front_Squats_With_Two_Kettlebells
+Peso muerto con barra hexagonal,cuádriceps,barra,Trap Bar Deadlift,Trap_Bar_Deadlift
+Curl femoral de pie,isquiotibiales,máquina,Standing Leg Curl,Standing_Leg_Curl
+Peso muerto con piernas rígidas,isquiotibiales,barra,Stiff-Leg Deadlift,Stiff-Legged_Barbell_Deadlift
+Peso muerto rígido con mancuernas,isquiotibiales,mancuernas,Stiff-Leg Dumbbell Deadlift,Stiff-Legged_Dumbbell_Deadlift
+Peso muerto sumo,isquiotibiales,barra,Sumo Deadlift,Sumo_Deadlift
+Glute ham raise,isquiotibiales,máquina,Glute-Ham Raise,Glute_Ham_Raise
+Curl nórdico,isquiotibiales,peso corporal,Nordic Hamstring Curl,Natural_Glute_Ham_Raise
+Curl femoral con pelota,isquiotibiales,otro,Stability Ball Leg Curl,Ball_Leg_Curl
+Peso muerto a una pierna con kettlebell,isquiotibiales,kettlebell,Single-Leg Kettlebell Deadlift,Kettlebell_One-Legged_Deadlift
+Swing con kettlebell,isquiotibiales,kettlebell,Kettlebell Swing,One-Arm_Kettlebell_Swings
+Buenos días con banda,isquiotibiales,banda,Band Good Morning,Band_Good_Morning
+Hiperextensión inversa,isquiotibiales,máquina,Reverse Hyperextension,Reverse_Hyperextension
+Peso muerto rígido en Smith,isquiotibiales,smith,Smith Machine Stiff-Leg Deadlift,Smith_Machine_Stiff-Legged_Deadlift
+Puente de glúteos con barra,glúteos,barra,Barbell Glute Bridge,Barbell_Glute_Bridge
+Puente de glúteos a una pierna,glúteos,peso corporal,Single-Leg Glute Bridge,Single_Leg_Glute_Bridge
+Patada de glúteo en cuatro apoyos,glúteos,peso corporal,Glute Kickback,Glute_Kickback
+Pull through en polea,glúteos,polea,Cable Pull-Through,Pull_Through
+Caminata lateral con banda,glúteos,banda,Monster Walk,Monster_Walk
+Puente de glúteos con banda,glúteos,banda,Banded Hip Bridge,Hip_Lift_with_Band
+Aducción de cadera en máquina,glúteos,máquina,Hip Adduction Machine,Thigh_Adductor
+Sentadilla sumo con mancuerna,glúteos,mancuernas,Dumbbell Sumo Squat,Plie_Dumbbell_Squat
+Elevación de talones con barra,gemelos,barra,Standing Barbell Calf Raise,Standing_Barbell_Calf_Raise
+Elevación de talones con mancuernas,gemelos,mancuernas,Standing Dumbbell Calf Raise,Standing_Dumbbell_Calf_Raise
+Elevación de talones en Smith,gemelos,smith,Smith Machine Calf Raise,Smith_Machine_Calf_Raise
+Elevación de talones sentado a una pierna,gemelos,mancuernas,Seated One-Leg Calf Raise,Dumbbell_Seated_One-Leg_Calf_Raise
+Elevación de talones tipo burro,gemelos,máquina,Donkey Calf Raise,Donkey_Calf_Raises
+Elevación de talones con banda,gemelos,banda,Band Calf Raise,Calf_Raises_-_With_Bands
+Crunch en máquina,abdominales,máquina,Ab Crunch Machine,Ab_Crunch_Machine
+Crunch inverso,abdominales,peso corporal,Reverse Crunch,Reverse_Crunch
+Crunch oblicuo,abdominales,peso corporal,Oblique Crunch,Oblique_Crunches_-_On_The_Floor
+Crunch con peso,abdominales,otro,Weighted Crunch,Weighted_Crunches
+Crunch declinado,abdominales,peso corporal,Decline Crunch,Decline_Crunch
+Abdominales completos (sit-up),abdominales,peso corporal,Sit-Up,Sit-Up
+Dead bug,abdominales,peso corporal,Dead Bug,Dead_Bug
+Plancha lateral,abdominales,peso corporal,Side Plank,Side_Bridge
+Leñador en polea,abdominales,polea,Cable Woodchop,Standing_Cable_Wood_Chop
+Flexión lateral con mancuerna,abdominales,mancuernas,Dumbbell Side Bend,Dumbbell_Side_Bend
+Navaja (jackknife),abdominales,peso corporal,Jackknife Sit-Up,Jackknife_Sit-Up
+Elevación de rodillas en paralelas,abdominales,peso corporal,Knee Raise on Parallel Bars,Knee_Hip_Raise_On_Parallel_Bars
+Pallof press con rotación,abdominales,polea,Pallof Press with Rotation,Pallof_Press_With_Rotation
+Patadas de tijera,abdominales,peso corporal,Flutter Kicks,Flutter_Kicks
+Toques de talón,abdominales,peso corporal,Heel Touches,Alternate_Heel_Touchers
+Escaladores (mountain climbers),abdominales,peso corporal,Mountain Climber,Mountain_Climbers

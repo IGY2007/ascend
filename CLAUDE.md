@@ -103,7 +103,8 @@ Paleta **Olimpo** (elegida el 28/11/2026; tokens en `src/index.css`):
 - accent (violeta real) `#7C3AED` · accent-2 `#A78BFA`
 - `gold` `#FACC15` para rellenos (días hechos, logros, campamentos, anillos) con `gold-fg` `#1A1300`; `success` es el oro para textos
 - Violeta = esfuerzo (botones, XP, series). Oro = lo que se gana (logros, récords, Olimpo).
-- Ícono de la app: el pico en blanco y el chevron dorado sobre `#0E0B16` (`npm run icons`).
+- Ícono de la app (iPhone): fondo dorado, pico oscuro y chevron violeta (`npm run icons`); las pantallas de arranque siguen oscuras.
+- Guías: Zeus y Atenea con poses en `public/guides/{zeus|atenea}/{pose}.webp` (lista en `GUIDE_ART`); los originales viven fuera del repo en `ASCEND IMAGES/`.
 - `glow` es el color de los brillos de fondo. "Mármol y oro" existe solo como vista previa (Ajustes → Paleta, `data-palette='marmol'`).
 - Peso corporal en una serie = `weightKg: 0` (se muestra "PC"); con lastre se anotan los kg extra.
 

@@ -15,16 +15,18 @@ const FALLBACK: Record<GuidePose, MascotPose> = {
   sleep: 'idle',
   sad: 'think',
   statue: 'idle',
+  proud: 'flex',
 }
 
-/** Movimiento suave según el momento (mientras haya una sola ilustración por guía). */
+/** Movimiento suave según el momento, sobre la ilustración de cada pose. */
 const MOTION: Partial<Record<GuidePose, { y?: number[]; rotate?: number[]; scale?: number[] }>> = {
   idle: { y: [0, -4, 0] },
-  cheer: { y: [0, -14, 0], scale: [1, 1.04, 1] },
-  flex: { scale: [1, 1.05, 1] },
-  wave: { rotate: [0, -4, 4, 0] },
-  think: { rotate: [0, -3, 0] },
-  point: { rotate: [0, 3, 0] },
+  cheer: { y: [0, -12, 0] },
+  flex: { scale: [1, 1.03, 1] },
+  wave: { rotate: [0, -2, 2, 0] },
+  think: { y: [0, -3, 0] },
+  proud: { y: [0, -3, 0] },
+  point: { y: [0, -3, 0] },
   lift: { y: [0, -6, 0] },
 }
 

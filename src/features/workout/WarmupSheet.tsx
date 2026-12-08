@@ -4,10 +4,13 @@ import { Button } from '@/components/ui/button'
 import { Sheet } from '@/components/ui/sheet'
 import {
   totalSeconds,
+  WARMUP_GEAR,
   WARMUP_KINDS,
   WARMUP_MINUTES,
   WARMUPS,
   warmupProgress,
+  warmupWith,
+  type WarmupGear,
   type WarmupKind,
   type WarmupMinutes,
 } from '@/domain/warmup'
@@ -15,6 +18,7 @@ import { cn } from '@/lib/utils'
 import { t } from '@/i18n'
 
 const w = t.warmup
+const GEAR_KEY = 'ascend-warmup-gear'
 
 /** Reloj del calentamiento con marcas de tiempo (iOS congela el JS en segundo plano). */
 interface Clock {
@@ -23,6 +27,9 @@ interface Clock {
   offset: number
   paused: boolean
 }
+
+/** Hora actual (fuera del componente: se usa solo en eventos). */
+const nowMs = () => Date.now()
 
 const elapsedOf = (c: Clock, now: number) =>
   c.paused ? c.offset : c.offset + (now - c.startedAt) / 1000
@@ -42,10 +49,22 @@ export function WarmupSheet({
 }) {
   const [kind, setKind] = useState<WarmupKind>(suggested)
   const [minutes, setMinutes] = useState<WarmupMinutes>(5)
+  const [gear, setGearState] = useState<WarmupGear>(() => {
+    try {
+      const v = localStorage.getItem(GEAR_KEY)
+      return v === 'none' || v === 'band' || v === 'machines' ? v : 'machines'
+    } catch {
+      return 'machines'
+    }
+  })
+  const setGear = (g: WarmupGear) => {
+    setGearState(g)
+    localStorage.setItem(GEAR_KEY, g)
+  }
   const [clock, setClock] = useState<Clock | null>(null)
   const [now, setNow] = useState(() => Date.now())
 
-  const steps = WARMUPS[kind][minutes]
+  const steps = warmupWith(WARMUPS[kind][minutes], gear)
   const running = clock !== null && !clock.paused
   useEffect(() => {
     if (!running) return
@@ -61,7 +80,7 @@ export function WarmupSheet({
 
   const togglePause = () => {
     if (!clock) return
-    const t0 = Date.now()
+    const t0 = nowMs()
     setNow(t0)
     setClock(
       clock.paused
@@ -71,7 +90,7 @@ export function WarmupSheet({
   }
   const skip = () => {
     if (!clock) return
-    const t0 = Date.now()
+    const t0 = nowMs()
     const upTo = steps.slice(0, prog.index + 1).reduce((n, s) => n + s.seconds, 0)
     setNow(t0)
     setClock({ ...clock, startedAt: t0, offset: upTo })
@@ -121,23 +140,19 @@ export function WarmupSheet({
     >
       {!clock ? (
         <>
+          <p className="mb-2 px-1 text-sm font-medium text-muted">{w.minutesTitle}</p>
           {seg(minutes, WARMUP_MINUTES, w.minutes, setMinutes)}
-          <div className="mt-2">{seg(kind, WARMUP_KINDS, (k) => w.kinds[k], setKind)}</div>
+          <p className="mt-4 mb-2 px-1 text-sm font-medium text-muted">{w.kindTitle}</p>
+          {seg(kind, WARMUP_KINDS, (k) => w.kinds[k], setKind)}
           {kind === suggested && <p className="mt-2 px-1 text-xs text-subtle">{w.suggested}</p>}
-          <ol className="mt-4 divide-y divide-border rounded-2xl border border-border bg-card">
-            {steps.map((s, i) => (
-              <li key={s.move + i} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                <span className="min-w-0 truncate text-[0.95rem]">{w.moves[s.move].name}</span>
-                <span className="num text-sm text-muted">{s.seconds} s</span>
-              </li>
-            ))}
-          </ol>
+          <p className="mt-4 mb-2 px-1 text-sm font-medium text-muted">{w.gearTitle}</p>
+          {seg(gear, WARMUP_GEAR, (g) => w.gear[g], setGear)}
           <Button
             block
             size="lg"
             className="mt-4"
             onClick={() => {
-              const t0 = Date.now()
+              const t0 = nowMs()
               setNow(t0)
               setClock({ startedAt: t0, offset: 0, paused: false })
             }}

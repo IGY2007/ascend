@@ -27,7 +27,7 @@
   /* Brillos y halos de fondo (en Olimpo, el violeta) */
   --color-glow: #7c3aed;
   /* Cardio en el calendario: distinto del color de entrenamiento */
-  --color-cardio: #facc15;
+  --color-cardio: #a78bfa;
   /* Chevron del logo (en oscuro, dorado como el ícono de la app) */
   --color-logo: #facc15;
   --color-danger: #f87171;
@@ -112,6 +112,7 @@
   --color-danger: #dc2626;
   --color-warning: #b45309;
   --color-logo: #6d28d9;
+  --color-cardio: #7c3aed;
 }
 
 /*

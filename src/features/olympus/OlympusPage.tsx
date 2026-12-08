@@ -57,9 +57,9 @@ export function OlympusPage() {
       {tab === 'path' ? (
         <>
           <ArenaCard />
-          <div className="mt-4">
-            <ArenaList />
-          </div>
+          <h2 className="mt-6 px-1 text-lg font-bold">{o.roadTitle}</h2>
+          <p className="mb-4 px-1 text-sm text-muted">{o.roadHint}</p>
+          <ArenaList />
         </>
       ) : (
         <LeaguePreview />
